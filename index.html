@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>BPH Révision – BPH et physique-chimie santé, 1ère et Terminale</title>
+<meta name="claude:search" content="Application de révision en BPH (biologie et physiopathologie humaines) et en physique-chimie santé pour les élèves de 1ère et Terminale. Cours, cartes mentales, schémas animés, simulations (loi de Wien, distance d’arrêt, pH), quiz avec points et séries de victoires, lexique médical avec décomposition des termes, tableau de progression, assistant IA nommé DADA AI et quelques secrets cachés. Proche d’un site de révision type ST2S.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#eef3f6;--card:#fff;--tx:#14212b;--mu:#586b78;--ac:#0b7285;--ac2:#e3f2f5;--bd:#c9d9e0;--wa:#d92d3a;--ok:#2f9e6b;--sh:0 1px 2px rgba(20,33,43,.06),0 8px 24px rgba(20,33,43,.07);--f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--m:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#060d16;--card:#0d1a27;--tx:#d7ecf2;--mu:#8aa5b4;--ac:#2de2c8;--ac2:#0f2a33;--bd:#1b3b4b;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#060d16;--card:#0d1a27;--tx:#d7ecf2;--mu:#8aa5b4;--ac:#2de2c8;--ac2:#0f2a33;--bd:#1b3b4b;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--bd) 45%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--bd) 45%,transparent) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed;color:var(--tx);font:16px/1.6 var(--f);-webkit-text-size-adjust:100%}
+header,main{position:relative;z-index:1;max-width:980px;margin:auto}
+header{padding:16px 16px 12px;border-bottom:1px solid var(--bd)}
+main{padding:12px 16px 48px}
+.top{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;background:var(--ac2);border:1px solid var(--bd)}
+.ttl{flex:1;min-width:0}
+h1{margin:0;font:700 1.35rem/1.2 var(--m);letter-spacing:-.01em}
+.sub{color:var(--mu);font-size:.85rem;margin:0}
+#th{display:flex;gap:4px;padding:3px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+#th button{border:0;padding:6px 10px;font-size:1rem;line-height:1;background:transparent;border-radius:9px}
+#th button.on{background:var(--ac2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button{font:500 .95rem/1.3 var(--f);cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:10px;transition:transform .15s,box-shadow .15s,border-color .15s}
+button:not(:disabled):hover{border-color:var(--ac);transform:translateY(-1px);box-shadow:var(--sh)}
+button:not(:disabled):active{transform:none;box-shadow:none}
+button:focus-visible,input:focus-visible,.fc:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.on{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+button.dg{border-color:var(--wa);color:var(--wa)}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:.9rem}
+.sep{width:1px;height:14px;background:var(--bd)}
+#tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:8px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:0 0 auto;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+.card h3{margin:0 0 6px;color:var(--ac);font:600 1rem/1.3 var(--f)}
+.card p{margin:0}
+.scroll{overflow-x:auto}
+svg text{fill:var(--tx);font-family:inherit}
+.fc{min-height:160px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15rem;cursor:pointer;padding:24px}
+.cap{background:var(--ac2);border-radius:10px;padding:10px 14px;min-height:64px}
+.pb{height:8px;background:var(--ac2);border-radius:6px;overflow:hidden}
+.pb>i{display:block;height:100%;background:var(--ac);transition:width .4s}
+.msgs{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.m{padding:9px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap}
+.m.u{background:var(--ac);color:var(--bg);align-self:flex-end}
+.m.a{background:var(--ac2);align-self:flex-start}
+.in{display:flex;gap:8px}
+input{flex:1;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);min-width:0}
+input[type=range]{padding:0;accent-color:var(--ac)}
+.qo{display:block;width:100%;text-align:left;margin:6px 0}
+.qo:disabled{opacity:1;cursor:default}
+.qo.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.qo.ko{border-color:var(--wa);background:color-mix(in srgb,var(--wa) 20%,var(--card))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;box-shadow:var(--sh)}
+.tile b{display:block;font:700 1.5rem/1.3 var(--m)}
+.dr{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}
+.dr>div{flex:1;min-width:0}
+.nd rect{fill:var(--card);stroke:var(--bd);stroke-width:1.5;transition:.4s}
+.nd.act rect{fill:var(--ac);stroke:var(--ac)}
+.nd.act text{fill:var(--bg)}
+#dot{transition:transform 1s ease-in-out;filter:drop-shadow(0 0 6px #e5484d)}
+#fl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#fl span{position:absolute;bottom:-60px;opacity:.18;animation:fu linear infinite;will-change:transform}
+@keyframes fu{to{transform:translateY(-120vh) rotate(360deg)}}
+.rc{position:fixed;top:-50px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;max-width:90vw;background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}
+#toast.s{opacity:1;transform:translate(-50%,0)}
+#view.in{animation:fi .2s ease-out}
+@keyframes fi{from{opacity:0}}
+.lt{display:inline-grid;place-items:center;width:28px;height:28px;margin:14px 0 4px;border-radius:50%;background:var(--wa);color:#fff;font:700 .85rem var(--m)}
+.lx{padding:8px 0;border-top:1px solid var(--bd)}
+.mini{padding:2px 10px;margin-left:6px;font-size:.8rem;border-radius:999px}
+.ch{padding:5px 12px;border-radius:999px;font-size:.9rem}
+.dm{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:8px 0}
+.pm{display:flex;flex-direction:column;gap:2px;min-width:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));animation:pop .35s both}
+.pm b{font:700 1.05rem var(--m)}
+.pl{align-self:center;font-weight:700;color:var(--mu)}
+.pre{--c:#14a3b8}.rac{--c:#4f8df5}.suf{--c:#f0932b}
+.df{margin-top:10px!important;padding:10px 12px;background:var(--ac2);border-radius:10px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse}
+td{padding:6px 8px;border-top:1px solid var(--bd);vertical-align:top}
+td:first-child{width:38%;font-family:var(--m)}
+.fb{display:flex;align-items:center;gap:10px}.fb svg,.pi svg{flex:none}.fb>span{min-width:0}
+.pi svg{animation:pop .45s both}
+.emo{position:fixed;left:50%;bottom:30%;z-index:55;pointer-events:none;animation:emo 1.2s ease-out forwards}
+.emo.ko{animation:emok 1s ease-out forwards}
+@keyframes emo{0%{opacity:0;transform:translate(-50%,24px) scale(.5)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}
+@keyframes emok{0%{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.1) rotate(-8deg)}30%{transform:translate(-50%,0) rotate(8deg)}45%{transform:translate(-50%,0) rotate(-6deg)}60%{transform:translate(-50%,0) rotate(0)}100%{opacity:0;transform:translate(-50%,24px)}}
+body.bankai::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;box-shadow:inset 0 0 90px 20px rgba(255,120,0,.55);animation:bk 4s ease-out forwards}
+@keyframes bk{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+@media(max-width:520px){h1{font-size:1.1rem}.logo{width:38px;height:38px;font-size:1.25rem}.card{padding:14px}main{padding:8px 12px 40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fl{display:none}}
+
+a{color:var(--ac)}
+.logo{background:none;border:0;overflow:hidden}.logo img{display:block;width:100%;height:100%}
+footer{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);color:var(--mu);font-size:.8rem;text-align:center}
+footer p{margin:4px 0}
+#upd{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:10px 14px;box-shadow:var(--sh);max-width:92vw}
+.doc{max-width:720px;margin:0 auto;padding:24px 16px 48px}.doc h1{font:700 1.5rem var(--m)}.doc h2{font:600 1.1rem var(--f);margin-top:24px;color:var(--ac)}
+/* ===== Micro-interactions (inspirées de la vidéo « 10 transitions ») ===== */
+/* 1. Interrupteur écrasé (thème) */
+#sw{position:relative;flex:none;display:block;width:58px;height:32px;padding:0;border-radius:999px;border:1px solid var(--bd);background:var(--card);box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+#sw:not(:disabled):hover{transform:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+#sw .ic{position:absolute;top:50%;translate:0 -50%;font-size:.85rem;line-height:1;opacity:.8}
+#sw .i1{left:8px}#sw .i2{right:8px}
+#sw .kn{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:999px;background:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .38s cubic-bezier(.3,1.5,.5,1),width .18s ease}
+#sw[aria-checked=true]{background:var(--ac2);border-color:var(--ac)}
+#sw[aria-checked=true] .kn{left:calc(100% - 27px)}
+#sw:active .kn{width:34px}
+#sw[aria-checked=true]:active .kn{left:calc(100% - 37px)}
+/* 2. Maintenir pour confirmer */
+.hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;background:linear-gradient(90deg,color-mix(in srgb,var(--wa) 38%,var(--card)) calc(var(--p,0)*100%),var(--card) calc(var(--p,0)*100%))}
+/* 3. Bouton magnétique */
+#mat>button:not(.on),#niv>button:not(.on),#topics>button:not(.on),#tabs>button:not(.on):not(.hrt){translate:var(--mx,0px) var(--my,0px);transition:translate .28s cubic-bezier(.2,.8,.2,1),transform .15s,box-shadow .15s,border-color .15s}
+/* 4. Onglet glissant */
+.fxp{position:relative}
+.fxp>.pill{position:absolute;z-index:0;border-radius:10px;background:var(--ac);pointer-events:none;transition:left .38s cubic-bezier(.3,1.25,.4,1),top .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1),height .38s cubic-bezier(.3,1.25,.4,1)}
+.fxp>button{position:relative;z-index:1}
+.fxp>button.on{background:transparent;border-color:transparent}
+/* 5. Chargement qui passe le relais */
+#view{position:relative}
+#view.in{display:block}
+#view>*{transition:opacity .3s ease}
+#view.ld>*:not(.sk){opacity:0;transition:none}
+.sk{position:absolute;inset:0 0 auto 0;z-index:2;pointer-events:none;opacity:1;transition:opacity .25s ease}
+.sk.out{opacity:0}
+.sk .c{background:var(--card);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+.sk i{display:block;border-radius:8px;background:linear-gradient(90deg,var(--ac2) 25%,color-mix(in srgb,var(--bd) 70%,var(--ac2)) 50%,var(--ac2) 75%);background-size:200% 100%;animation:shm 1.1s linear infinite}
+.sk i+i{margin-top:10px}
+@keyframes shm{to{background-position:-200% 0}}
+/* 6. Bouton qui devient une barre (envoi DADA AI) */
+#go{position:relative;overflow:hidden}
+#go::after{content:"";position:absolute;inset:0;background:var(--ok);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+#go.fxs{color:transparent;transform:scaleY(.22)!important;transition:transform .3s}
+#go.fxs::after{transform:scaleX(1)}
+#go.fxd{background:var(--ok);border-color:var(--ok);color:#fff}
+#go.fxd::after{display:none}
+/* 7. Menu qui sait d’où il vient */
+.mnw{position:relative;flex:none}
+header{z-index:20}
+#opt{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:12px}
+#mn{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:210px;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);transform-origin:calc(100% - 40px) -8px;opacity:0;transform:scale(.4);visibility:hidden;pointer-events:none;transition:transform .28s cubic-bezier(.3,1.4,.5,1),opacity .15s,visibility 0s .28s}
+#mn.o{opacity:1;transform:scale(1);visibility:visible;pointer-events:auto;transition-delay:0s}
+#mn button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:9px 12px;border-radius:9px}
+#mn button:not(:disabled):hover,#mn button:focus-visible{background:var(--ac2);transform:none;box-shadow:none}
+@media(max-width:430px){.otx{display:none}}
+/* 8. Recherche qui s’ouvre (lexique) */
+#lq{width:46px!important;height:46px;padding:0 0 0 44px;border-radius:999px;cursor:pointer;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238aa5b4' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px 50%/18px;transition:width .4s cubic-bezier(.3,1.2,.4,1),border-color .2s}
+#lq::placeholder{color:transparent;transition:color .2s .15s}
+#lq:focus,#lq:not(:placeholder-shown){width:100%!important;cursor:text}
+#lq:focus::placeholder{color:var(--mu)}
+/* 10. Cœur (favoris) */
+.hrt{display:inline-flex;align-items:center;gap:6px;padding:6px 12px}
+.hrt svg{width:18px;height:18px;overflow:visible}
+.hrt path{fill:transparent;stroke:var(--wa);stroke-width:2;stroke-linejoin:round;transition:fill .25s}
+.hrt[aria-pressed=true] path{fill:var(--wa)}
+.hrt.pop svg{animation:hp .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hp{0%{transform:scale(.5)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+.fv{color:var(--wa);font-size:.9em}
+
+</style>
+</head>
+<body>
+<div id="fl" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<header>
+<div class="top"><div class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJQSCBSw6l2aXNpb24iPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwYjcyODUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZGUyYzgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8bGluZSB4MT0iMzIxLjEiIHkxPSIxMjYuMCIgeDI9IjE5MC45IiB5Mj0iMTI2LjAiIHN0cm9rZS13aWR0aD0iMTAiIG9wYWNpdHk9Ii43Ii8+PGxpbmUgeDE9IjMyMS4xIiB5MT0iMTc4LjAiIHgyPSIxOTAuOSIgeTI9IjE3OC4wIiBzdHJva2Utd2lkdGg9IjEwIiBvcGFjaXR5PSIuNyIvPjxsaW5lIHgxPSIxOTAuOSIgeTE9IjIzMC4wIiB4Mj0iMzIxLjEiIHkyPSIyMzAuMCIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjciLz48bGluZSB4MT0iMTkwLjkiIHkxPSIyODIuMCIgeDI9IjMyMS4xIiB5Mj0iMjgyLjAiIHN0cm9rZS13aWR0aD0iMTAiIG9wYWNpdHk9Ii43Ii8+PGxpbmUgeDE9IjMyMS4xIiB5MT0iMzM0LjAiIHgyPSIxOTAuOSIgeTI9IjMzNC4wIiBzdHJva2Utd2lkdGg9IjEwIiBvcGFjaXR5PSIuNyIvPjxsaW5lIHgxPSIzMjEuMSIgeTE9IjM4Ni4wIiB4Mj0iMTkwLjkiIHkyPSIzODYuMCIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjciLz4KPHBhdGggZD0iTTI1Ni4wIDEwMC4wIEwyNDUuMiAxMDMuOSBMMjM0LjUgMTA3LjggTDIyNC4yIDExMS43IEwyMTQuMiAxMTUuNiBMMjA0LjkgMTE5LjUgTDE5Ni4zIDEyMy40IEwxODguNCAxMjcuMyBMMTgxLjYgMTMxLjIgTDE3NS43IDEzNS4xIEwxNzEuMCAxMzkuMCBMMTY3LjUgMTQyLjkgTDE2NS4xIDE0Ni44IEwxNjQuMSAxNTAuNyBMMTY0LjMgMTU0LjYgTDE2NS44IDE1OC41IEwxNjguNSAxNjIuNCBMMTcyLjUgMTY2LjMgTDE3Ny42IDE3MC4yIEwxODMuOCAxNzQuMSBMMTkwLjkgMTc4LjAgTDE5OS4wIDE4MS45IEwyMDcuOSAxODUuOCBMMjE3LjUgMTg5LjcgTDIyNy42IDE5My42IEwyMzguMSAxOTcuNSBMMjQ4LjggMjAxLjQgTDI1OS42IDIwNS4zIEwyNzAuNCAyMDkuMiBMMjgxLjAgMjEzLjEgTDI5MS4yIDIxNy4wIEwzMDEuMCAyMjAuOSBMMzEwLjEgMjI0LjggTDMxOC40IDIyOC43IEwzMjYuMCAyMzIuNiBMMzMyLjUgMjM2LjUgTDMzOC4wIDI0MC40IEwzNDIuMyAyNDQuMyBMMzQ1LjUgMjQ4LjIgTDM0Ny40IDI1Mi4xIEwzNDguMCAyNTYuMCBMMzQ3LjQgMjU5LjkgTDM0NS41IDI2My44IEwzNDIuMyAyNjcuNyBMMzM4LjAgMjcxLjYgTDMzMi41IDI3NS41IEwzMjYuMCAyNzkuNCBMMzE4LjQgMjgzLjMgTDMxMC4xIDI4Ny4yIEwzMDEuMCAyOTEuMSBMMjkxLjIgMjk1LjAgTDI4MS4wIDI5OC45IEwyNzAuNCAzMDIuOCBMMjU5LjYgMzA2LjcgTDI0OC44IDMxMC42IEwyMzguMSAzMTQuNSBMMjI3LjYgMzE4LjQgTDIxNy41IDMyMi4zIEwyMDcuOSAzMjYuMiBMMTk5LjAgMzMwLjEgTDE5MC45IDMzNC4wIEwxODMuOCAzMzcuOSBMMTc3LjYgMzQxLjggTDE3Mi41IDM0NS43IEwxNjguNSAzNDkuNiBMMTY1LjggMzUzLjUgTDE2NC4zIDM1Ny40IEwxNjQuMSAzNjEuMyBMMTY1LjEgMzY1LjIgTDE2Ny41IDM2OS4xIEwxNzEuMCAzNzMuMCBMMTc1LjcgMzc2LjkgTDE4MS42IDM4MC44IEwxODguNCAzODQuNyBMMTk2LjMgMzg4LjYgTDIwNC45IDM5Mi41IEwyMTQuMiAzOTYuNCBMMjI0LjIgNDAwLjMgTDIzNC41IDQwNC4yIEwyNDUuMiA0MDguMSBMMjU2LjAgNDEyLjAiIHN0cm9rZS13aWR0aD0iMTciIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTI1Ni4wIDEwMC4wIEwyNjYuOCAxMDMuOSBMMjc3LjUgMTA3LjggTDI4Ny44IDExMS43IEwyOTcuOCAxMTUuNiBMMzA3LjEgMTE5LjUgTDMxNS43IDEyMy40IEwzMjMuNiAxMjcuMyBMMzMwLjQgMTMxLjIgTDMzNi4zIDEzNS4xIEwzNDEuMCAxMzkuMCBMMzQ0LjUgMTQyLjkgTDM0Ni45IDE0Ni44IEwzNDcuOSAxNTAuNyBMMzQ3LjcgMTU0LjYgTDM0Ni4yIDE1OC41IEwzNDMuNSAxNjIuNCBMMzM5LjUgMTY2LjMgTDMzNC40IDE3MC4yIEwzMjguMiAxNzQuMSBMMzIxLjEgMTc4LjAgTDMxMy4wIDE4MS45IEwzMDQuMSAxODUuOCBMMjk0LjUgMTg5LjcgTDI4NC40IDE5My42IEwyNzMuOSAxOTcuNSBMMjYzLjIgMjAxLjQgTDI1Mi40IDIwNS4zIEwyNDEuNiAyMDkuMiBMMjMxLjAgMjEzLjEgTDIyMC44IDIxNy4wIEwyMTEuMCAyMjAuOSBMMjAxLjkgMjI0LjggTDE5My42IDIyOC43IEwxODYuMCAyMzIuNiBMMTc5LjUgMjM2LjUgTDE3NC4wIDI0MC40IEwxNjkuNyAyNDQuMyBMMTY2LjUgMjQ4LjIgTDE2NC42IDI1Mi4xIEwxNjQuMCAyNTYuMCBMMTY0LjYgMjU5LjkgTDE2Ni41IDI2My44IEwxNjkuNyAyNjcuNyBMMTc0LjAgMjcxLjYgTDE3OS41IDI3NS41IEwxODYuMCAyNzkuNCBMMTkzLjYgMjgzLjMgTDIwMS45IDI4Ny4yIEwyMTEuMCAyOTEuMSBMMjIwLjggMjk1LjAgTDIzMS4wIDI5OC45IEwyNDEuNiAzMDIuOCBMMjUyLjQgMzA2LjcgTDI2My4yIDMxMC42IEwyNzMuOSAzMTQuNSBMMjg0LjQgMzE4LjQgTDI5NC41IDMyMi4zIEwzMDQuMSAzMjYuMiBMMzEzLjAgMzMwLjEgTDMyMS4xIDMzNC4wIEwzMjguMiAzMzcuOSBMMzM0LjQgMzQxLjggTDMzOS41IDM0NS43IEwzNDMuNSAzNDkuNiBMMzQ2LjIgMzUzLjUgTDM0Ny43IDM1Ny40IEwzNDcuOSAzNjEuMyBMMzQ2LjkgMzY1LjIgTDM0NC41IDM2OS4xIEwzNDEuMCAzNzMuMCBMMzM2LjMgMzc2LjkgTDMzMC40IDM4MC44IEwzMjMuNiAzODQuNyBMMzE1LjcgMzg4LjYgTDMwNy4xIDM5Mi41IEwyOTcuOCAzOTYuNCBMMjg3LjggNDAwLjMgTDI3Ny41IDQwNC4yIEwyNjYuOCA0MDguMSBMMjU2LjAgNDEyLjAiIHN0cm9rZS13aWR0aD0iMTciLz48L2c+PC9zdmc+" alt="" width="44" height="44"></div><div class="ttl"><h1>BPH Révision</h1><p class="sub">BPH et physique-chimie santé · 1ère et Terminale</p></div>
+<div class="mnw"><button id="opt" aria-haspopup="menu" aria-expanded="false" aria-controls="mn" title="Options">⚙️<span class="otx"> Options</span></button><div id="mn" role="menu" aria-label="Options"><button role="menuitem" data-fx="dash">📊 Ma progression</button><button role="menuitem" data-fx="lex">📖 Lexique</button><button role="menuitem" data-fx="theme">🌓 Changer de thème</button></div></div>
+<button id="sw" role="switch" aria-checked="false" aria-label="Passer en mode sombre" title="Passer en mode sombre"><span class="ic i1" aria-hidden="true">☀️</span><span class="ic i2" aria-hidden="true">🌙</span><span class="kn"></span></button></div>
+</header>
+<main>
+<noscript><p class="card">Active JavaScript dans ton navigateur pour utiliser BPH Révision.</p></noscript>
+<button id="pts" class="chip" aria-label="Ouvrir ma progression"></button>
+<div class="row" id="mat"></div>
+<div class="row" id="niv"></div>
+<div class="row" id="topics"></div>
+<div class="row" id="tabs"></div>
+<div id="view"></div>
+</main>
+<footer>
+<p>DADA AI est un assistant IA : il peut se tromper, vérifie toujours avec ton cours. N’y écris pas d’informations personnelles.</p>
+<p>© <span id="yr"></span> BPH Révision · <span id="ver"></span></p>
+</footer>
+<script>
+/* BPH Révision — data/chapters
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+const T=[
+{n:"1ère",id:"coeur",t:"Cœur et circulation",
+c:[["Deux circulations","<b>Petite circulation</b> (pulmonaire) : cœur droit → poumons → cœur gauche, le sang se charge en O₂ (hématose). <b>Grande circulation</b> : cœur gauche → organes → cœur droit, le sang apporte O₂ et nutriments."],["Les cavités et valves","4 cavités : 2 oreillettes (réception) et 2 ventricules (éjection). Les valves (tricuspide, mitrale, sigmoïdes) imposent un sens unique au sang."],["Révolution cardiaque","Systole auriculaire → systole ventriculaire → diastole générale. Le <b>nœud sinusal</b> déclenche automatiquement les contractions."],["Les vaisseaux","Artères : paroi épaisse et élastique, sang sous pression. Veines : valvules anti-retour. Capillaires : échanges avec les cellules."]],
+m:["Cœur et circulation",["Cavités",["2 oreillettes","2 ventricules","Valves"]],["Circulations",["Petite : poumons","Grande : organes","Sang O₂"]],["Vaisseaux",["Artères","Veines","Capillaires"]],["Fonctionnement",["Nœud sinusal","Systole","Diastole"]]],
+a:[["Oreillette droite","Reçoit le sang pauvre en O₂ venant des veines caves."],["Ventricule droit","Il éjecte le sang vers l’artère pulmonaire."],["Poumons","Hématose : le sang se charge en O₂ et rejette le CO₂."],["Oreillette gauche","Reçoit le sang riche en O₂ par les veines pulmonaires."],["Ventricule gauche","Muscle le plus puissant : il propulse le sang dans l’aorte."],["Organes","Échanges au niveau des capillaires, puis retour par les veines caves."]],
+f:[["Que fait la valve mitrale ?","Elle sépare l’oreillette gauche du ventricule gauche et empêche le reflux."],["Que déclenche le nœud sinusal ?","Les contractions automatiques du cœur (rythme cardiaque)."],["Quel sang contiennent les veines pulmonaires ?","Du sang riche en O₂ (exception à la règle « veine = sang pauvre en O₂»)."],["Définir l’hématose","Échange gazeux pulmonaire : O₂ entre dans le sang, CO₂ en sort."]]},
+{n:"1ère",id:"glyc",t:"Régulation de la glycémie",
+c:[["La glycémie","Concentration de glucose dans le sang : environ <b>1 g/L</b> (0,7 à 1,1 g/L à jeun). Elle doit rester stable pour nourrir les cellules, surtout le cerveau."],["Hormones pancréatiques","<b>Insuline</b> (cellules β) : hypoglycémiante, favorise le stockage du glucose sous forme de glycogène. <b>Glucagon</b> (cellules α) : hyperglycémiant, libère le glucose du foie."],["Régulation","Boucle de rétroaction négative : une variation de la glycémie déclenche une réponse qui ramène la valeur vers la normale."],["Diabète","Type 1 : destruction auto-immune des cellules β, plus d’insuline. Type 2 : résistance à l’insuline, souvent liée à l’obésité et à la sédentarité."]],
+m:["Glycémie",["Valeur",["≈ 1 g/L","Cerveau dépendant"]],["Hormones",["Insuline ↓","Glucagon ↑","Pancréas"]],["Organes cibles",["Foie","Muscles","Glycogène"]],["Diabète",["Type 1 auto-immun","Type 2 insulinorésistance"]]],
+a:[["Repas","Du glucose passe dans le sang."],["Glycémie ↑","Hyperglycémie : le pancréas détecte l’élévation."],["Insuline sécrétée","Les cellules β libèrent l’insuline dans le sang."],["Stockage","Foie et muscles captent le glucose et le stockent en glycogène."],["Glycémie ↓","Retour vers 1 g/L. Si elle baisse trop, le glucagon intervient."]],
+f:[["Quelle hormone fait baisser la glycémie ?","L’insuline, sécrétée par les cellules β des îlots de Langerhans."],["Rôle du glucagon ?","Il fait monter la glycémie en provoquant la libération de glucose par le foie."],["Différence diabète 1 et 2 ?","Type 1 : plus d’insuline (auto-immun). Type 2 : les cellules répondent mal à l’insuline."],["Que signifie rétroaction négative ?","La réponse corrige la variation initiale et ramène la valeur à la normale."]]},
+{n:"Terminale",id:"syn",t:"Neurone et synapse",
+c:[["Le neurone","Dendrites (réception), corps cellulaire (intégration), axone (conduction). La gaine de myéline accélère la conduction (<b>conduction saltatoire</b>)."],["Potentiel d’action","Signal électrique tout ou rien, qui se propage le long de l’axone sans s’atténuer."],["La synapse chimique","L’arrivée du potentiel d’action ouvre des canaux Ca²⁺, ce qui provoque l’<b>exocytose</b> du neurotransmetteur dans la fente synaptique."],["Message post-synaptique","Le neurotransmetteur se fixe sur des récepteurs : <b>PPSE</b> (excitateur) ou <b>PPSI</b> (inhibiteur). La somme décide d’un nouveau potentiel d’action."]],
+m:["Synapse",["Neurone",["Dendrites","Axone","Myéline"]],["Signal",["Potentiel d’action","Tout ou rien"]],["Synapse chimique",["Ca²⁺","Exocytose","Fente"]],["Post-synaptique",["Récepteurs","PPSE / PPSI","Sommation"]]],
+a:[["Potentiel d’action","L’influx arrive au bouton présynaptique."],["Entrée de Ca²⁺","Des canaux calciques s’ouvrent."],["Exocytose","Les vésicules fusionnent avec la membrane et libèrent le neurotransmetteur."],["Fente synaptique","Le neurotransmetteur diffuse jusqu’à la cellule suivante."],["Récepteurs","Fixation sur les récepteurs : ouverture de canaux ioniques."],["PPSE","Si la somme dépasse le seuil, un nouveau potentiel d’action naît."]],
+f:[["Rôle de la myéline ?","Accélérer la conduction nerveuse (conduction saltatoire)."],["Pourquoi le Ca²⁺ est-il essentiel ?","Son entrée déclenche l’exocytose des neurotransmetteurs."],["PPSE ou PPSI ?","PPSE : dépolarisation, excite. PPSI : hyperpolarisation, inhibe."],["Que veut dire « tout ou rien » ?","Le potentiel d’action se produit entièrement ou pas du tout, avec une amplitude constante."]]},
+{n:"Terminale",id:"imm",t:"Défenses immunitaires",
+c:[["Immunité innée","Immédiate et non spécifique : barrières (peau, muqueuses), inflammation, <b>phagocytose</b> par macrophages et polynucléaires."],["Immunité adaptative","Lente au premier contact, <b>spécifique</b> de l’antigène, avec mémoire. Elle repose sur les lymphocytes B et T."],["Réponses humorale et cellulaire","<b>Humorale</b> : LB → plasmocytes → anticorps. <b>Cellulaire</b> : LT8 cytotoxiques détruisent les cellules infectées. Les LT4 coordonnent l’ensemble."],["Vaccination et sérothérapie","Vaccin : prévention, déclenche une mémoire immunitaire. Sérum : anticorps injectés, protection immédiate mais temporaire."]],
+m:["Immunité",["Innée",["Barrières","Phagocytose","Inflammation"]],["Adaptative",["Spécifique","Mémoire","Lymphocytes"]],["Effecteurs",["Anticorps (LB)","LT8 cytotoxiques","LT4 auxiliaires"]],["Applications",["Vaccin","Sérum","Allergie"]]],
+a:[["Antigène","Un microbe pénètre dans l’organisme."],["Macrophage","Il phagocyte le microbe et présente ses antigènes."],["LT4 activé","Il reconnaît l’antigène présenté et sécrète des signaux."],["LB sélectionné","Les lymphocytes B spécifiques se multiplient."],["Plasmocytes","Ils sécrètent de grandes quantités d’anticorps."],["Mémoire","Des cellules mémoire persistent : réponse plus rapide au second contact."]],
+f:[["Qui produit les anticorps ?","Les plasmocytes, issus de la différenciation des lymphocytes B."],["Rôle des LT4 ?","Coordonner la réponse immunitaire (activation des LB et LT8)."],["Vaccin ou sérum : lequel donne une mémoire ?","Le vaccin. Le sérum apporte une protection immédiate mais temporaire."],["Exemple de réponse non spécifique ?","La phagocytose par les macrophages, ou la réaction inflammatoire."]]},
+{n:"1ère",id:"cont",t:"Contraction musculaire",
+c:[["Organisation du muscle","Un muscle strié squelettique est un ensemble de <b>cellules musculaires</b> rassemblées en <b>faisceaux</b>. Entre les faisceaux passent des nerfs et des vaisseaux sanguins. Le tissu conjonctif et des enveloppes assurent la cohésion. Le <b>tendon</b> attache le muscle à l’os."],["La cellule musculaire (myocyte)","Cellule fine et très allongée, <b>plurinucléée</b> (elle résulte de la fusion de plusieurs cellules), aussi appelée <b>fibre musculaire</b>. Sa membrane est le <b>sarcolemme</b>. Son cytoplasme est rempli de <b>myofibrilles</b>."],["Les myofibrilles","Assemblage de <b>myofilaments fins d’actine</b> et de <b>myofilaments épais de myosine</b>, organisés très régulièrement : d’où l’aspect <b>strié</b>. Le motif répété est le <b>sarcomère</b>, unité structurale élémentaire, limité par les stries Z."],["Structure adaptée à la fonction","La cellule contient beaucoup de <b>mitochondries</b> et du <b>glycogène</b> (réserve de glucose) : elle produit l’énergie nécessaire à sa contraction."],["Mécanisme de la contraction","Le sarcomère est l’unité <b>contractile</b>. Quand le muscle se contracte, les sarcomères <b>raccourcissent</b> : les myofilaments d’actine et de myosine <b>glissent</b> les uns par rapport aux autres (interpénétration)."],["Jonction neuromusculaire","Synapse entre un <b>neurone moteur</b> et une cellule musculaire striée squelettique. L’influx nerveux provoque la libération d’un neurotransmetteur, l’<b>acétylcholine</b>, dans la fente synaptique."]],
+m:["Contraction musculaire",["Muscle",["Faisceaux","Tendon → os","Tissu conjonctif"]],["Cellule",["Myocyte","Plurinucléée","Sarcolemme"]],["Myofibrille",["Actine (fin)","Myosine (épais)","Sarcomère"]],["Contraction",["Glissement","Sarcomère raccourci","Acétylcholine"]]],
+a:[["Influx nerveux","Le neurone moteur conduit l’influx jusqu’à la jonction neuromusculaire."],["Acétylcholine","Le neurotransmetteur est libéré dans la fente synaptique."],["Cellule stimulée","La cellule musculaire reçoit le message nerveux."],["Glissement","Les myofilaments d’actine et de myosine glissent les uns sur les autres."],["Sarcomère ↓","Chaque sarcomère raccourcit."],["Muscle contracté","Les raccourcissements s’additionnent : le muscle se contracte, grâce à l’énergie fournie par les mitochondries."]],
+f:[["Définir le sarcomère","Unité structurale élémentaire des myofibrilles (motif répété d’actine et de myosine) et unité contractile du muscle."],["Pourquoi plusieurs noyaux ?","La cellule musculaire résulte de la fusion de nombreuses cellules."],["Que signifie myocyte ?","« myo » = muscle, « cyte » = cellule : cellule musculaire (ou fibre musculaire)."],["Quels sont les 2 types de myofilaments ?","Fins d’actine et épais de myosine."],["Pourquoi autant de mitochondries et de glycogène ?","Pour produire l’énergie nécessaire à la contraction."],["Que devient le sarcomère à la contraction ?","Il raccourcit par glissement de l’actine et de la myosine."]]},
+{n:"1ère",id:"nutri",t:"Nutrition et équilibre alimentaire",
+c:[["Aliment ou nutriment ?","<b>Aliments</b> : substances ingérées, solides ou liquides. <b>Nutriments</b> : molécules directement utilisables par les cellules. L’appareil digestif transforme les aliments en nutriments."],["Classer les nutriments","Selon la nature : eau, vitamines (ex. vitamine D pour fixer le calcium), minéraux (ex. fer de l’hémoglobine), biomolécules. Selon les besoins : <b>macronutriments</b> (eau, biomolécules, grande quantité) et <b>micronutriments</b> (vitamines, minéraux, petite quantité). Selon la composition : molécules <b>organiques</b> (avec du carbone, ex. glucose C₆H₁₂O₆) ou <b>minérales</b> (ex. calcium)."],["Les biomolécules","Ce sont des <b>polymères</b> formés de <b>monomères</b>. Trois familles : <b>protides</b> (acides aminés ; peptides &lt; 100, protéines &gt; 100), <b>glucides</b> (oses ; diosides = sucres rapides, ex. saccharose ; polyosides = sucres lents, ex. amidon), <b>lipides</b> (acides gras ; triglycérides = 1 glycérol + 3 acides gras ; phospholipides, cholestérol), non solubles dans l’eau."],["Groupes d’aliments","Boissons → eau. Céréales → glucides. Fruits et légumes → eau, glucides, fibres. Produits laitiers → protides, lipides, glucides, calcium. Viande, poisson, œufs → protides, lipides, fer. Matières grasses → lipides. Produits sucrés → glucides. Les <b>fibres</b> (glucides végétaux non digestibles) facilitent le transit."],["L’eau","Environ <b>60 %</b> du poids du corps. Elle est <b>réactif</b> (hydrolyse des polymères lors de la digestion) et <b>solvant</b>. Elle est apportée uniquement par l’alimentation : il faut compenser les pertes (urines, selles, transpiration)."],["Les dépenses énergétiques","<b>Métabolisme basal</b> (fonctions vitales au repos) + <b>métabolisme extra-basal</b> (activité physique) = <b>dépense énergétique totale</b>. Elle varie selon l’âge, le sexe et l’état physique. 1 cal = 4,2 kJ. Énergie : 1 g de glucides ou de protides ≈ 17 kJ (4 cal) ; 1 g de lipides ≈ 38 kJ (9 cal)."],["Besoins et bilan","Besoins <b>quantitatifs</b> (couvrir les dépenses) et <b>qualitatifs</b> (molécules précises) : manger assez et varié. <b>Bilan nutritionnel</b> : apports &gt; dépenses → prise de poids ; égaux → poids stable ; apports &lt; dépenses → perte de poids."],["IMC et statut pondéral","<b>IMC = P (kg) / T² (m)</b>. &lt; 18,5 : insuffisance pondérale ; 18,5–25 : normal ; 25–30 : surpoids ; 30–35 : obésité modérée ; 35–40 : sévère ; &gt; 40 : morbide. Inadapté pour la grossesse et les athlètes."],["Excès : l’obésité","Accumulation anormale de tissu adipeux (suralimentation, grignotage, boulimie, hyperphagie). Facteurs de risque : sédentarité, stress, médicaments, génétique. Complications : articulaires, cardiovasculaires, diabète de type 2. Traitement : hygiène de vie, médicaments, chirurgie (gastrectomie partielle irréversible, anneau gastrique réversible)."],["Défaut : les carences","<b>Carence globale</b> (besoins quantitatifs non satisfaits : famine, refus de manger) : amaigrissement, cachexie, mort ; traitement : renutrition. <b>Carence spécifique</b> (besoins qualitatifs : manque d’un ou quelques nutriments) : symptômes variables, retard de croissance chez l’enfant ; traitement : apport du nutriment manquant."]],
+m:["Nutrition",["Aliments / nutriments",["Macro / micro","Organiques","Minéraux"]],["Biomolécules",["Protides","Glucides","Lipides"]],["Énergie",["Métabolisme basal","Extra-basal","IMC"]],["Déséquilibres",["Obésité","Carence globale","Carence spécifique"]]],
+a:[["Aliments","Substances ingérées, solides ou liquides."],["Digestion","L’eau intervient par hydrolyse : les polymères sont coupés en monomères."],["Nutriments","Molécules directement utilisables par les cellules."],["Cellules","Elles utilisent les nutriments pour produire de l’énergie."],["Bilan","Comparaison entre les apports et les dépenses énergétiques."],["Statut pondéral","Poids stable, prise ou perte de poids selon le bilan (suivi par l’IMC)."]],
+f:[["Aliment ou nutriment ?","Un aliment est ingéré ; un nutriment est une molécule directement utilisable par les cellules."],["Macro ou micronutriments ?","Macro : eau et biomolécules (grande quantité). Micro : vitamines et minéraux (petite quantité)."],["Sucres rapides ou lents ?","Rapides : diosides (ex. saccharose). Lents : polyosides (ex. amidon)."],["Composition d’un triglycéride ?","1 glycérol + 3 acides gras."],["Formule de l’IMC ?","IMC = poids (kg) / taille² (m²). Valeurs normales : 18,5 à 25."],["Dépense énergétique totale ?","Métabolisme basal + métabolisme extra-basal."],["Carence globale ou spécifique ?","Globale : quantité insuffisante (famine), risque de cachexie. Spécifique : manque d’un ou quelques nutriments."],["Rôles de l’eau ?","Réactif (hydrolyse) et solvant ; environ 60 % du poids ; apportée uniquement par l’alimentation."]]}
+];
+const EM={cont:"💪",nutri:"🥗",coeur:"❤️",glyc:"🩸",syn:"🧠",imm:"🛡️"};
+
+/* BPH Révision — physique-chimie santé
+   Chapitres de physique (s:'phys') et de chimie (s:'chim'), 1ère ST2S, séquence « Prévenir et sécuriser ».
+   Même format que les chapitres de BPH (data/chapters.js) : c = cours, m = carte mentale, a = schéma animé,
+   f = cartes (elles servent aussi au quiz). Contenu rédigé avec nos propres mots à partir des TP du cours. */
+const SUBJ={bph:['🧬','BPH'],phys:['⚛️','Physique'],chim:['🧪','Chimie']};
+Object.assign(EM,{onde:'🌈',ec:'🚗',acid:'🧪',risq:'⚠️'});
+T.push(
+{n:'1ère',s:'phys',id:'onde',t:'Loi de Wien et rayonnements infrarouges',
+ c:[
+ ['Visible, UV et infrarouge','Quand on disperse la lumière blanche (prisme ou réseau), on obtient un spectre de couleurs : à chaque couleur correspond une <b>longueur d’onde λ</b>. Le <b>domaine visible</b> va de <b>400 à 800 nm</b>. Les <b>ultraviolets (UV)</b> ont λ &lt; 400 nm et les <b>infrarouges (IR)</b> ont λ &gt; 800 nm.'],
+ ['Le rayonnement thermique','Un corps à la température T émet des <b>ondes électromagnétiques</b> : c’est le rayonnement thermique. Son spectre est <b>continu</b>. Sur le graphe de l’intensité en fonction de λ, il y a un maximum d’intensité pour une longueur d’onde notée <b>λmax</b>.'],
+ ['La loi de Wien','<b>λmax = B / T</b>, avec B = 2,9×10⁻³ K·m, T en kelvins (<b>T(K) = θ(°C) + 273</b>) et λmax en mètres (1 nm = 10⁻⁹ m). Quand la température augmente, l’intensité émise augmente, λmax <b>diminue</b> et la couleur émise change.'],
+ ['Exemples de calculs','À 3 000 K : λmax ≈ 970 nm (infrarouge). À 5 000 K : ≈ 580 nm (visible). À 8 000 K : ≈ 360 nm (ultraviolet). Pour que λmax soit dans le visible, il faut T entre environ <b>3 625 K</b> (λ = 800 nm) et <b>7 250 K</b> (λ = 400 nm).'],
+ ['Le corps humain','37 °C = 310 K, donc λmax = 2,9×10⁻³ / 310 ≈ <b>9,35 µm</b> (9 350 nm) : le corps humain émet surtout dans l’<b>infrarouge lointain</b>. C’est pourquoi une caméra infrarouge permet de voir des personnes dans le noir.'],
+ ['Les domaines infrarouges','Pour la santé, on distingue <b>IR-A</b> (800 à 1 400 nm, proche), <b>IR-B</b> (1 400 à 3 000 nm, moyen) et <b>IR-C</b> (3 000 nm à 1 mm, lointain).'],
+ ['Dangers et protection','Les IR du quotidien sont sans danger. Le risque apparaît avec un rayonnement très intense : corps très chauds (plus de 500 °C environ), lasers et LED infrarouges. Les <b>IR-A</b> peuvent abîmer la rétine, les <b>IR-A et IR-B</b> le cristallin, les <b>IR-B et IR-C</b> la cornée et la conjonctive. Métiers exposés : souffleur de verre, fonderie, boulanger, sapeur-pompier, soudeur. Protection : <b>lunettes avec filtre IR</b>.']],
+ m:['Rayonnements IR',['Spectre',['Visible 400–800 nm','UV : λ &lt; 400 nm','IR : λ &gt; 800 nm']],['Loi de Wien',['λmax = B / T','B = 2,9×10⁻³ K·m','T(K) = θ(°C) + 273']],['Corps humain',['37 °C = 310 K','λmax ≈ 9,35 µm','IR lointain (IR-C)']],['Sécurité',['IR-A : rétine','Lunettes filtre IR','Lasers et LED']]],
+ a:[['Corps chaud','Un corps à la température T émet un rayonnement thermique.'],['Spectre continu','La lumière émise forme un spectre continu, avec un maximum d’intensité à λmax.'],['Loi de Wien','λmax = B / T : plus T augmente, plus λmax diminue.'],['Domaine','On compare λmax à 400 nm et 800 nm : ultraviolet, visible ou infrarouge.'],['Corps humain','310 K donne λmax ≈ 9,35 µm : infrarouge lointain (IR-C).'],['Prévention','IR intenses et invisibles (lasers, LED, fours) : lunettes à filtre IR.']],
+ f:[['Quelle est la loi de Wien ?','λmax = B / T, avec B = 2,9×10⁻³ K·m, T en kelvins et λmax en mètres.'],['Comment passer de °C à K ?','T(K) = θ(°C) + 273.'],['Quelles sont les limites du visible ?','De 400 nm à 800 nm. En dessous : ultraviolets. Au-dessus : infrarouges.'],['Quand T augmente, que devient λmax ?','Il diminue : le maximum se déplace vers les courtes longueurs d’onde, et le corps émet plus d’intensité.'],['Quel est λmax d’un corps à 37 °C ?','T = 310 K, donc λmax ≈ 9,35 µm : infrarouge lointain.'],['Que sont IR-A, IR-B et IR-C ?','IR-A : 800 à 1 400 nm. IR-B : 1 400 à 3 000 nm. IR-C : 3 000 nm à 1 mm.'],['Pourquoi une LED infrarouge de caméra de nuit est-elle dangereuse ?','Elle émet un rayonnement intense mais invisible : on ne s’en protège pas, et il peut abîmer la rétine ou le cristallin.'],['Comment se protéger des IR intenses ?','Porter des lunettes munies d’un filtre IR (fonderie, soudure, verrerie…).']]},
+{n:'1ère',s:'phys',id:'ec',t:'Énergie cinétique et distance d’arrêt',
+ c:[
+ ['L’énergie cinétique','L’<b>énergie cinétique</b> est l’énergie que possède un corps du fait de son mouvement. Elle s’exprime en <b>joules (J)</b>. Pour un solide de masse m en translation à la vitesse v : <b>Ec = ½ × m × v²</b> (m en kg, v en m/s).'],
+ ['Unités à connaître','1 m/s = 3,6 km/h, donc <b>v(m/s) = v(km/h) ÷ 3,6</b>. 1 tonne = 10³ kg. Exemple : 64 km/h ≈ 17,8 m/s.'],
+ ['Ce dont dépend Ec','Ec dépend du <b>référentiel</b> d’étude (comme la vitesse). Ec est <b>proportionnelle à v²</b> : si la vitesse est multipliée par 2, Ec est multipliée par <b>4</b>. Ec est <b>proportionnelle à la masse</b> : une masse 5 fois plus grande donne une énergie 5 fois plus grande.'],
+ ['Exemples du crash-test','Voiture de 1,4 t à 64 km/h : Ec ≈ <b>2,2×10⁵ J</b>. Camion de 7,5 t à la même vitesse : Ec ≈ <b>1,2×10⁶ J</b>, soit environ 5 fois plus. La même voiture à 200 km/h : Ec ≈ 2,2×10⁶ J, soit environ 10 fois plus (vitesse × 3,1 donc Ec × 3,1² ≈ 10). Plus Ec est grande, plus les dégâts d’un choc sont importants.'],
+ ['La distance d’arrêt','<b>dA = dR + dF</b>. La <b>distance de réaction dR</b> est parcourue entre l’instant où le conducteur voit l’obstacle et celui où il commence à freiner : <b>dR = v × tR</b>, avec un temps de réaction tR ≈ 1,0 s en moyenne. La <b>distance de freinage dF</b> est parcourue entre le début du freinage et l’arrêt.'],
+ ['Facteurs qui modifient la distance','<b>dR augmente</b> avec l’alcool, les stupéfiants, l’hypovigilance, le téléphone portable, l’état du véhicule (pare-brise sale, feux défectueux…). <b>dF augmente</b> avec la vitesse (dF × 4 quand v × 2 : 10,3 m à 40 km/h, 41,2 m à 80 km/h sur sol sec), la route mouillée (15,0 m à 40 km/h) et l’état des freins, amortisseurs et pneus.'],
+ ['Un enfant traverse','Voiture à 40 km/h, enfant à 25 m. Sol sec : dA = 11,1 + 10,3 = 21,4 m, la voiture s’arrête à temps. Sol mouillé : dA = 11,1 + 15,0 = 26,1 m, elle ne s’arrête pas à temps.']],
+ m:['Ec et arrêt',['Formule',['Ec = ½ m v²','Ec en joules (J)','v en m/s']],['Lois',['v × 2 → Ec × 4','m × 5 → Ec × 5','Dépend du référentiel']],['Distance',['dA = dR + dF','dR = v × tR','tR ≈ 1,0 s']],['Facteurs',['dR : alcool, téléphone','dF : vitesse, route','Freins et pneus']]],
+ a:[['Danger','Un obstacle apparaît sur la route.'],['Réaction','Pendant tR ≈ 1 s, le conducteur réagit et la voiture avance à vitesse constante : dR = v × tR.'],['Freinage','Les freins agissent et la voiture ralentit jusqu’à l’arrêt : distance dF.'],['Arrêt','dA = dR + dF : la voiture s’arrête-t-elle avant l’obstacle ?'],['Énergie','Ec = ½ m v² : plus la vitesse est grande, plus un choc est violent (v × 2 donne Ec × 4).']],
+ f:[['Quelle est la formule de l’énergie cinétique ?','Ec = ½ × m × v², avec Ec en joules, m en kg et v en m/s.'],['Comment convertir 64 km/h en m/s ?','On divise par 3,6 : 64 ÷ 3,6 ≈ 17,8 m/s.'],['Si la vitesse est multipliée par 2, que devient Ec ?','Elle est multipliée par 4, car Ec est proportionnelle à v².'],['Si la masse est multipliée par 5, que devient Ec ?','Elle est multipliée par 5 (Ec est proportionnelle à la masse).'],['Comment définit-on la distance d’arrêt ?','dA = dR + dF : distance de réaction plus distance de freinage.'],['Comment calcule-t-on la distance de réaction ?','dR = v × tR, avec v en m/s et tR ≈ 1,0 s en moyenne.'],['Cite un facteur qui augmente dR.','L’alcool, les stupéfiants, l’hypovigilance ou le téléphone portable (ou un pare-brise sale).'],['Cite un facteur qui augmente dF.','Une vitesse plus élevée, une route mouillée, ou des freins, amortisseurs et pneus en mauvais état.']]},
+{n:'1ère',s:'chim',id:'acid',t:'Acides, bases et pH',
+ c:[
+ ['Couple acide/base','Un <b>acide</b> est une espèce capable de <b>céder</b> un ion H⁺. Une <b>base</b> est une espèce capable de <b>capter</b> un ion H⁺. Un couple acide/base s’écrit : <b>Acide = Base + H⁺</b>. Cette écriture ne représente pas une réaction : elle montre seulement le lien entre un acide et sa base conjuguée.'],
+ ['Réaction acido-basique','C’est un <b>transfert d’ion H⁺</b> de l’acide d’un couple vers la base d’un autre couple : Acide 1 + Base 2 = Base 1 + Acide 2. À l’échelle macroscopique, elle s’accompagne d’un changement de pH. Exemple : NH₄⁺ (couple NH₄⁺/NH₃) + HO⁻ (couple H₂O/HO⁻) → NH₃ + H₂O.'],
+ ['L’eau, un ampholyte','L’eau apparaît dans deux couples : H₂O/HO⁻ (elle joue le rôle d’acide) et H₃O⁺/H₂O (elle joue le rôle de base). Une espèce qui est à la fois acide et base est un <b>ampholyte</b>.'],
+ ['Autoprotolyse de l’eau','Dans toute solution aqueuse a lieu la réaction <b>H₂O + H₂O = HO⁻ + H₃O⁺</b>. On définit le <b>produit ionique de l’eau</b> à 25 °C : <b>Ke = [H₃O⁺] × [HO⁻] = 10⁻¹⁴</b>. Les concentrations sont en mol·L⁻¹, Ke n’a pas d’unité, et il dépend de la température.'],
+ ['Mesurer le pH','Le <b>papier pH</b> prend une couleur qui dépend de l’acidité de la solution testée. Le <b>pH-mètre</b> (une sonde et un boîtier) est plus précis. Le pH n’a pas d’unité. Le pH de l’eau pure vaut 7,0.'],
+ ['L’échelle de pH','À 25 °C, le pH d’une solution aqueuse est compris entre 0 et 14. <b>pH &lt; 7 : acide</b> ; <b>pH = 7 : neutre</b> ; <b>pH &gt; 7 : basique</b>. Repères : acide chlorhydrique 0 ; jus de citron 2 ; vinaigre et boissons gazeuses 3 ; jus de tomate 4 ; café 5 ; eau pure et sang humain environ 7 ; eau de mer 8 ; bicarbonate 9 ; savon 10 ; ammoniaque 11 ; soude 14.']],
+ m:['Acides / bases',['Couple',['Acide = Base + H⁺','NH₄⁺ / NH₃','H₂O / HO⁻']],['Réaction',['Transfert de H⁺','Acide 1 + Base 2','Change le pH']],['Eau',['Ampholyte','Autoprotolyse','Ke = 10⁻¹⁴ (25 °C)']],['pH',['Papier pH, pH-mètre','Acide : pH &lt; 7','Basique : pH &gt; 7']]],
+ a:[['Acide','Un acide cède un ion H⁺ : Acide = Base + H⁺.'],['Base','Une base capte un ion H⁺.'],['Transfert de H⁺','Dans une réaction acido-basique, H⁺ passe de l’acide d’un couple à la base d’un autre.'],['Eau','L’eau est un ampholyte : H₂O + H₂O = HO⁻ + H₃O⁺ (autoprotolyse).'],['Mesure','Le pH se mesure avec du papier pH ou, plus précisément, avec un pH-mètre.'],['Échelle','pH &lt; 7 : acide ; pH = 7 : neutre ; pH &gt; 7 : basique.']],
+ f:[['Comment définit-on un acide ?','Une espèce chimique capable de céder un ion H⁺.'],['Comment définit-on une base ?','Une espèce chimique capable de capter un ion H⁺.'],['Qu’est-ce qu’un ampholyte ?','Une espèce à la fois acide et base, comme l’eau.'],['Comment s’écrit l’autoprotolyse de l’eau ?','H₂O + H₂O = HO⁻ + H₃O⁺.'],['Quel est le produit ionique de l’eau à 25 °C ?','Ke = [H₃O⁺] × [HO⁻] = 10⁻¹⁴, sans unité.'],['Quel est le pH d’une solution neutre ?','pH = 7 à 25 °C, comme l’eau pure.'],['Quelle différence entre papier pH et pH-mètre ?','Le papier pH donne une valeur approchée grâce à sa couleur ; le pH-mètre est plus précis.'],['Le vinaigre et le jus de citron sont-ils acides ou basiques ?','Acides : leur pH est inférieur à 7 (environ 2 à 3).']]},
+{n:'1ère',s:'chim',id:'risq',t:'Dangers des acides et des bases',
+ c:[
+ ['Produits acides du quotidien','L’<b>acide chlorhydrique HCl</b> sert à décaper les métaux, détartrer les sanitaires (produits WC) ou enlever le ciment sur du carrelage. Les détartrants de cafetière contiennent de l’acide sulfamique. Les batteries de voiture contiennent de l’<b>acide sulfurique H₂SO₄</b>. Le <b>vinaigre blanc</b> contient de l’acide éthanoïque CH₃COOH.'],
+ ['Produits basiques','Moins connus, ils présentent aussi de vrais dangers. Les <b>déboucheurs</b> et les décapants pour fours contiennent de la <b>soude NaOH</b>, très corrosive. L’<b>ammoniaque NH₃</b> se trouve dans des produits de nettoyage ou de coiffure et dans l’eau de Javel.'],
+ ['Précautions d’emploi','Utiliser le produit <b>dilué</b> de préférence ; porter des <b>gants</b> et des <b>lunettes</b> ; éviter de respirer les vapeurs ; <b>ne jamais le mélanger</b> à d’autres substances : l’acide chlorhydrique et l’eau de Javel forment du dichlore, un gaz très toxique, voire mortel. Un acide peut aussi réagir avec certains métaux en donnant du dihydrogène, qui rend l’atmosphère explosive.'],
+ ['Les gestes qui sauvent','En cas d’accident (peau, inhalation, ingestion…), prévenir un médecin et limiter les conséquences : <b>enlever le vêtement contaminé</b> ; en cas d’<b>inhalation</b>, respirer de l’air frais et appeler le SAMU (15) ; en cas de contact avec la <b>peau</b>, laver abondamment à l’eau, puis appeler le SAMU (15) ; en cas de contact avec l’<b>œil</b>, rincer abondamment à l’eau pendant au moins 10 minutes, paupières bien écartées, puis appeler le SAMU (15).'],
+ ['Environnement','Les acides et les bases sont nocifs pour l’environnement. Ils doivent être récupérés après utilisation pour être traités : rejetés dans l’évier, ils pollueraient le milieu naturel en modifiant son pH.'],
+ ['Stockage et pictogrammes','Ces produits sont stockés <b>hors de la portée des enfants</b>, dans leur <b>récipient d’origine</b> (en général en plastique PE ou en verre), avec des bouchons de sécurité étanches impossibles à dévisser par un jeune enfant. Des <b>pictogrammes de sécurité</b> évitent de les confondre avec une substance inoffensive : toxique/irritant, danger pour la santé, corrosif, danger pour l’environnement.']],
+ m:['Dangers',['Produits',['HCl, H₂SO₄','Vinaigre blanc','Soude NaOH, NH₃']],['Précautions',['Gants et lunettes','Diluer','Ne pas mélanger']],['Gestes',['Peau : eau + SAMU 15','Œil : 10 min + 15','Inhalation : air frais']],['Stockage',['Hors de portée','Récipient d’origine','Pictogrammes']]],
+ a:[['Accident','Contact avec la peau, inhalation ou ingestion d’un acide ou d’une base.'],['Prévenir','On prévient un médecin et on appelle le SAMU (15).'],['Vêtement','On enlève immédiatement le vêtement contaminé.'],['Peau','On lave abondamment à l’eau pour diluer le produit.'],['Œil','On rince abondamment à l’eau pendant au moins 10 minutes, paupières bien écartées.'],['Inhalation','On fait respirer de l’air frais à la victime.']],
+ f:[['Cite un acide courant du quotidien.','Le vinaigre blanc (acide éthanoïque CH₃COOH).'],['Quelle base très corrosive trouve-t-on dans les déboucheurs ?','La soude (hydroxyde de sodium NaOH).'],['Pourquoi ne faut-il pas mélanger acide chlorhydrique et eau de Javel ?','Cela forme du dichlore, un gaz très toxique, parfois mortel.'],['Quel gaz se dégage quand un acide attaque un métal ?','Du dihydrogène, qui peut rendre l’atmosphère explosive.'],['Que faire en cas de projection dans l’œil ?','Rincer abondamment à l’eau pendant au moins 10 minutes, paupières écartées, et appeler le SAMU (15).'],['Que faire en cas d’inhalation ?','Faire respirer de l’air frais et appeler le SAMU (15).'],['Cite deux précautions d’emploi.','Porter des gants et des lunettes, utiliser le produit dilué, éviter de respirer les vapeurs.'],['Pourquoi ne pas jeter acides et bases dans l’évier ?','Ils polluent le milieu naturel en modifiant son pH : ils doivent être récupérés et traités.']]}
+);
+
+/* BPH Révision — data/lexique
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+const LT=[['lex','📖 Lexique A–Z'],['build','🧩 Construire un terme'],['dec','🔍 Décomposer']];
+const LEX=[["Aliment","substance ingérée (solide ou liquide)"],["Amnésie","perte de la mémoire"],["Anévrisme","dilatation d’une artère"],["Angor","ischémie temporaire du myocarde, causée par l’athérosclérose des artères coronaires"],["Anorexie","perte d’appétit"],["Aphasie","perte de la parole"],["Appareil (ou système)","ensemble d’organes assurant une même fonction"],["Arthrose","maladie dégénérative du cartilage des articulations"],["Articulation","structure anatomique reliant deux os"],["Arythmie","trouble du rythme cardiaque"],["Asthme","maladie inflammatoire chronique des bronches"],["Athérosclérose","maladie dégénérative de l’intima des artères, causée par des dépôts de lipides (plaques d’athérome)"],["Cachexie","maigreur extrême associée à un affaiblissement de l’organisme"],["Cellule","unité élémentaire, structurale et fonctionnelle des êtres vivants"],["Cyanose","coloration bleutée de la peau et des muqueuses, due à une hypoxémie"],["Diarrhées","selles liquides et fréquentes"],["Dimère","molécule formée par l’assemblage de deux monomères"],["Embolie","obstruction d’un vaisseau par un élément migrateur (fragment de plaque d’athérome, caillot) transporté par le sang"],["Expectorations","expulsion par la bouche de sécrétions venant des voies respiratoires"],["Fibrose","développement anormal de tissu conjonctif"],["Hématémèse","vomissement de sang"],["Hématose","échanges gazeux dans les poumons (barrière alvéolo-capillaire) : le sang s’enrichit en dioxygène et s’appauvrit en dioxyde de carbone"],["Hémoptysie","rejet de sang provenant des voies respiratoires"],["Infarctus du myocarde","ischémie permanente du myocarde, causée par l’athérosclérose des artères coronaires"],["Ischémie","réduction locale de l’apport de sang"],["Jonction (ou synapse) neuromusculaire","zone de rapprochement entre les membranes d’un neurone moteur et d’une cellule musculaire striée squelettique, qui permet la transmission de l’influx nerveux jusqu’à la contraction"],["Macronutriment","nutriment nécessaire en grande quantité"],["Méninges","enveloppes protectrices du système nerveux central, qui produisent le liquide céphalo-rachidien"],["Micronutriment","nutriment nécessaire en petite quantité"],["Molécule","ensemble d’atomes reliés par des liaisons covalentes"],["Monomère","unité élémentaire d’un polymère"],["Muqueuse","tissu épithélial qui produit du mucus et tapisse l’intérieur des organes creux (tube digestif, fosses nasales…)"],["Myofibrille","ultrastructure de la cellule musculaire striée squelettique, composée d’actine et de myosine"],["Nécrose","mort cellulaire"],["Nerf","ensemble d’axones de neurones, associés à des enveloppes protectrices et à des vaisseaux sanguins"],["Neurone","cellule différenciée qui transmet le message nerveux"],["Neurotransmetteur","molécule qui transmet l’influx nerveux au niveau d’une jonction (synapse)"],["Nutriment","molécule directement utilisable par les cellules"],["Obésité","accumulation anormale de tissu adipeux"],["Œdème","gonflement"],["Organe","ensemble de tissus"],["Paraplégie","paralysie des membres inférieurs"],["Paresthésie","anomalie de la perception sensorielle"],["Polymère","molécule formée par l’assemblage de monomères (identiques ou différents)"],["Polype","tumeur bénigne (qui ne menace pas la vie) apparaissant sur la muqueuse d’un organe creux"],["Polyphagie","faim excessive, non limitée par la satiété"],["Potentiel d’action","modification brusque et de grande amplitude du potentiel électrique de la membrane d’une cellule excitable"],["Potentiel de repos","différence de potentiel électrique entre l’intérieur et l’extérieur d’une cellule"],["Rectorragie","présence de sang rouge (non digéré) dans les selles"],["Sarcomère","unité structurale élémentaire des myofibrilles"],["Sclérose","durcissement"],["Sténose","rétrécissement"],["Tétraplégie","paralysie des quatre membres"],["Thrombose","formation d’un caillot de sang"],["Tissu","ensemble de cellules"],["Ulcère","lésion de la peau ou d’une muqueuse"],["Ultrastructure","structure interne des cellules (par exemple le noyau)"]];
+const PRE=[["a","absence, sans"],["anti","contre"],["brady","lent"],["dys","difficulté"],["en","dans"],["endo","intérieur"],["eu","vrai"],["exo","extérieur"],["hémi","moitié"],["hyper","excessif, élevé"],["hypo","déficient, bas"],["macro","grand"],["micro","petit"],["oligo","peu, quelque"],["poly","plusieurs"],["tachy","rapide"]],SUF=[["algie","douleur"],["centèse","ponction (prélèvement par piqûre)"],["cide","tuer"],["cyte","cellule"],["ectasie","dilatation"],["ectomie","ablation (retrait par coupure)"],["émie","dans le sang"],["gène","provenir de"],["gramme","écriture"],["graphie","enregistrement"],["ite","inflammation"],["logie","étude"],["lyse","destruction"],["mégalie","grossissement anormal"],["ome","tumeur"],["ose","état, processus"],["pathie","maladie"],["pénie","manque"],["plastie","réparation par chirurgie"],["rragie","écoulement"],["scopie","examen"],["stomie","ouverture"],["thérapie","traitement"],["tomie","incision (coupure)"],["trophie","nourriture"],["urie","urine"]];
+const DEC=[["Hypoglycémie",[["p","hypo","déficient, bas"],["r","glyc(o)","glucose"],["s","émie","dans le sang"]],"concentration anormalement basse de glucose dans le sang",1],["Hyperglycémie",[["p","hyper","excessif, élevé"],["r","glyc(o)","glucose"],["s","émie","dans le sang"]],"concentration anormalement élevée de glucose dans le sang"],["Antalgique",[["p","anti","contre"],["r","alg(o)","douleur"],["s","ique","relatif à"]],"médicament qui agit contre la douleur",1],["Spirogramme",[["r","spir(o)","respirer"],["s","gramme","écriture, enregistrement"]],"enregistrement de l’activité respiratoire (obtenu par spirométrie)",1],["Dyspnée",[["p","dys","difficulté"],["r","pnée","respiration"]],"difficulté à respirer",1],["Spirométrie",[["r","spir(o)","respirer"],["s","métrie","mesure"]],"mesure des volumes respiratoires"],["Électrocardiogramme",[["r","électro","électricité"],["r","cardio","cœur"],["s","gramme","écriture, enregistrement"]],"enregistrement de l’activité électrique du cœur (ECG)"],["Radiographie",[["r","radio","rayons (X)"],["s","graphie","enregistrement"]],"image obtenue grâce aux rayons X"],["Échographie",[["r","écho","ultrasons et écho"],["s","graphie","enregistrement"]],"image obtenue grâce aux ultrasons"],["Endoscopie",[["p","endo","intérieur"],["s","scopie","examen"]],"examen de l’intérieur d’un organe creux"],["Fibroscopie",[["r","fibr(o)","fibre (optique)"],["s","scopie","examen"]],"examen de l’intérieur d’un organe creux avec un fibroscope"],["Gastrectomie",[["r","gastr(o)","estomac"],["s","ectomie","ablation"]],"ablation (totale ou partielle) de l’estomac"],["Gastrostomie",[["r","gastr(o)","estomac"],["s","stomie","ouverture"]],"ouverture de l’estomac vers la peau (pour alimenter le patient)"],["Trachéotomie",[["r","trachée","trachée"],["s","tomie","incision"]],"incision de la trachée"],["Arthrose",[["r","arthr(o)","articulation"],["s","ose","état, processus"]],"maladie dégénérative des articulations"],["Hépatite",[["r","hépat(o)","foie"],["s","ite","inflammation"]],"inflammation du foie"],["Gastrite",[["r","gastr(o)","estomac"],["s","ite","inflammation"]],"inflammation de la muqueuse de l’estomac"],["Bronchite",[["r","bronch(o)","bronche"],["s","ite","inflammation"]],"inflammation des bronches"],["Amnésie",[["p","a","absence, sans"],["r","mnésie","mémoire"]],"perte de la mémoire"],["Aphasie",[["p","a","absence, sans"],["r","phasie","parole"]],"perte de la parole"],["Anorexie",[["p","an (a-)","absence, sans"],["r","orexie","appétit"]],"perte d’appétit"],["Arythmie",[["p","a","absence, sans"],["r","rythm(o)","rythme"],["s","ie","état"]],"trouble du rythme cardiaque"],["Tachycardie",[["p","tachy","rapide"],["r","cardi(o)","cœur"],["s","ie","état"]],"rythme cardiaque anormalement rapide"],["Bradycardie",[["p","brady","lent"],["r","cardi(o)","cœur"],["s","ie","état"]],"rythme cardiaque anormalement lent"],["Eupnée",[["p","eu","vrai, normal"],["r","pnée","respiration"]],"respiration normale"],["Hypoxémie",[["p","hypo","déficient, bas"],["r","ox(o)","oxygène"],["s","émie","dans le sang"]],"manque d’oxygène dans le sang"],["Anémie",[["p","an","absence, sans"],["s","émie","dans le sang"]],"diminution des globules rouges ou de l’hémoglobine dans le sang"],["Leucopénie",[["r","leuc(o)","blanc"],["s","pénie","manque"]],"manque de globules blancs"],["Neuropathie",[["r","neur(o)","nerf"],["s","pathie","maladie"]],"maladie des nerfs"],["Myopathie",[["r","my(o)","muscle"],["s","pathie","maladie"]],"maladie des muscles"],["Hémolyse",[["r","hém(o)","sang"],["s","lyse","destruction"]],"destruction des globules rouges"],["Hémoptysie",[["r","hém(o)","sang"],["r","ptysie","crachement"]],"rejet de sang provenant des voies respiratoires"],["Hématémèse",[["r","hémat(o)","sang"],["s","émèse","vomissement"]],"vomissement de sang"],["Rectorragie",[["r","rect(o)","rectum"],["s","rragie","écoulement"]],"présence de sang rouge (non digéré) dans les selles"],["Hématurie",[["r","hémat(o)","sang"],["s","urie","urine"]],"présence de sang dans les urines"],["Polyurie",[["p","poly","plusieurs, beaucoup"],["s","urie","urine"]],"émission excessive d’urine"],["Oligurie",[["p","oligo","peu, quelque"],["s","urie","urine"]],"émission d’urine en très petite quantité"],["Polyphagie",[["p","poly","plusieurs, beaucoup"],["r","phagie","manger"]],"faim excessive, non limitée par la satiété"],["Hémiplégie",[["p","hémi","moitié"],["s","plégie","paralysie"]],"paralysie d’une moitié du corps"],["Tétraplégie",[["r","tétra","quatre"],["s","plégie","paralysie"]],"paralysie des quatre membres"],["Hypertrophie",[["p","hyper","excessif, élevé"],["s","trophie","nourriture, développement"]],"développement excessif (augmentation de volume) d’un organe ou d’un tissu"],["Atrophie",[["p","a","absence, sans"],["s","trophie","nourriture, développement"]],"diminution du volume d’un organe ou d’un tissu"],["Hypertension",[["p","hyper","excessif, élevé"],["r","tension","pression"]],"pression artérielle trop élevée"],["Hypotension",[["p","hypo","déficient, bas"],["r","tension","pression"]],"pression artérielle trop basse"],["Hypothermie",[["p","hypo","déficient, bas"],["r","therm(o)","chaleur"],["s","ie","état"]],"température du corps anormalement basse"],["Hépatomégalie",[["r","hépat(o)","foie"],["s","mégalie","grossissement anormal"]],"augmentation anormale du volume du foie"],["Lipome",[["r","lip(o)","graisse"],["s","ome","tumeur"]],"tumeur bénigne du tissu adipeux"],["Exocytose",[["p","exo","extérieur"],["r","cyt(o)","cellule"],["s","ose","état, processus"]],"processus par lequel la cellule libère des substances vers l’extérieur (ex. neurotransmetteurs)"],["Myocyte",[["r","myo","muscle"],["s","cyte","cellule"]],"cellule musculaire (fibre musculaire)"],["Myofibrille",[["r","myo","muscle"],["r","fibrille","petite fibre"]],"structure composée d’actine et de myosine dans la cellule musculaire"],["Sarcomère",[["r","sarco","chair"],["r","mère","partie"]],"unité structurale élémentaire des myofibrilles"],["Neurotransmetteur",[["r","neuro","nerf"],["r","transmetteur","qui transmet"]],"molécule qui transmet l’influx nerveux au niveau d’une synapse"],["Dermatologie",[["r","dermat(o)","peau"],["s","logie","étude"]],"étude de la peau et de ses maladies"],["Cardiologie",[["r","cardi(o)","cœur"],["s","logie","étude"]],"étude du cœur et de ses maladies"],["Bactéricide",[["r","bactéri(o)","bactérie"],["s","cide","tuer"]],"qui tue les bactéries"],["Sclérose",[["r","scler(o)","dur"],["s","ose","état, processus"]],"durcissement d’un tissu"],["Athérosclérose",[["r","athér(o)","bouillie (dépôt de lipides)"],["r","scler(o)","dur"],["s","ose","état, processus"]],"durcissement de la paroi des artères avec dépôts de lipides (plaques d’athérome)"],["Cyanose",[["r","cyan(o)","bleu"],["s","ose","état, processus"]],"coloration bleutée de la peau et des muqueuses"],["Nécrose",[["r","nécr(o)","mort"],["s","ose","état, processus"]],"mort cellulaire"],["Thrombose",[["r","thromb(o)","caillot"],["s","ose","état, processus"]],"formation d’un caillot de sang"],["Sténose",[["r","sten(o)","étroit"],["s","ose","état, processus"]],"rétrécissement"],["Fibrose",[["r","fibr(o)","fibre"],["s","ose","état, processus"]],"développement anormal de tissu conjonctif"],["Ischémie",[["r","isch(o)","arrêter, retenir"],["s","émie","dans le sang"]],"réduction locale de l’apport de sang"]];
+
+/* BPH Révision — core
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+const S={niv:"1ère",id:"coeur",tab:"cours",fc:0,flip:false,hist:[],dash:false,lex:false,mat:'bph',lt:'lex',dk:null};
+const $=s=>document.querySelector(s);
+const TABS=[["cours","📘 Cours"],["map","🧠 Carte mentale"],["anim","🎬 Schéma animé"],["sim","🎮 Simulation"],["cards","🃏 Cartes"],["quiz","🎯 Quiz"],["ai","✨ DADA AI"]];
+let timer=null;
+const cur=()=>T.find(x=>x.id===S.id);
+const sb=x=>x.s||'bph',first=(n,m)=>T.find(x=>x.n===n&&sb(x)===m);
+function nav(){
+ const st=!S.dash&&!S.lex,list=T.filter(x=>x.n===S.niv&&sb(x)===S.mat);
+ if(st&&list.length&&!list.some(x=>x.id===S.id))S.id=list[0].id;
+ if(S.tab==='sim'&&!SIM[S.id])S.tab='cours';
+ $('#mat').hidden=!st;
+ $('#mat').innerHTML=`<button class='${S.mat==='bph'?'on':''}' aria-pressed='${S.mat==='bph'}' data-mat='bph'>${SUBJ.bph[0]} ${SUBJ.bph[1]}</button><span class='sub' style='align-self:center;margin-left:6px'>Physique-chimie santé :</span>`+['phys','chim'].map(m=>`<button class='${S.mat===m?'on':''}' aria-pressed='${S.mat===m}' data-mat='${m}'>${SUBJ[m][0]} ${SUBJ[m][1]}</button>`).join('');
+ $('#niv').innerHTML=['1ère','Terminale'].map(n=>`<button class='${st&&S.niv===n?'on':''}' aria-pressed='${st&&S.niv===n}' data-n='${n}'>${n==='1ère'?'🌱':'🎓'} ${n}</button>`).join('')+`<button class='${S.lex?'on':''}' aria-pressed='${S.lex}' data-l='1' style='margin-left:auto'>📖 Lexique</button><button class='${S.dash?'on':''}' aria-pressed='${S.dash}' data-d='1'>📊 Ma progression</button>`;
+ $('#topics').hidden=!st;$('#tabs').hidden=S.dash;
+ if(S.dash){dash();return}
+ if(S.lex){$('#tabs').innerHTML=LT.map(([k,l])=>`<button class='${S.lt===k?'on':''}' aria-pressed='${S.lt===k}' data-lt='${k}'>${l}</button>`).join('');lexique();return}
+ if(!list.length){$('#topics').innerHTML='';$('#tabs').hidden=true;$('#view').innerHTML=`<div class='card'><h3>🚧 Bientôt disponible</h3><p>Il n’y a pas encore de chapitre de ${SUBJ[S.mat][1].toLowerCase()} en ${S.niv}. Envoie tes cours pour les ajouter !</p></div>`;return}
+ $('#topics').innerHTML=list.map(x=>`<button class='${S.id===x.id?'on':''}' aria-pressed='${S.id===x.id}' data-t='${x.id}'>${EM[x.id]} ${x.t}${prog(x.id)===4?' ✅':''}</button>`).join('');
+ $('#tabs').innerHTML=TABS.filter(([k])=>k!=='sim'||SIM[S.id]).map(([k,l])=>`<button class='${S.tab===k?'on':''}' aria-pressed='${S.tab===k}' data-k='${k}'>${l}</button>`).join('');
+ G.last={id:S.id,tab:S.tab};save();render();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const D=b.dataset,rs=()=>{S.fc=0;S.flip=false;S.hist=[];S.lex=false};
+ if(D.mat){S.dash=false;S.mat=D.mat;const f=first(S.niv,D.mat)||T.find(x=>sb(x)===D.mat);if(f){S.id=f.id;S.niv=f.n}rs();nav()}
+ else if(D.n){S.dash=false;S.niv=D.n;const f=first(D.n,S.mat);if(f)S.id=f.id;rs();nav()}
+ else if(D.t){S.dash=false;S.id=D.t;rs();nav()}
+ else if(D.k){S.dash=false;S.lex=false;S.tab=D.k;nav()}
+ else if(D.d){S.dash=!S.dash;S.lex=false;nav()}
+ else if(D.l){S.lex=!S.lex;S.dash=false;nav()}
+ else if(D.lt){S.lt=D.lt;nav()}
+ else if(D.dec){S.lt='dec';S.dk=+D.dec;nav();scrollTo({top:0,behavior:'smooth'})}
+ else if(D.go){S.dash=false;S.id=D.go;S.niv=cur().n;S.mat=sb(cur());S.tab='cours';rs();nav();scrollTo({top:0,behavior:'smooth'})}
+ else if(b.id==='pts'){S.dash=true;S.lex=false;nav()}
+});
+function render(){
+ clearInterval(timer);const t=cur(),v=$('#view'),mk0={cours:'c',anim:'a',cards:'f'}[S.tab];
+ if(mk0){const d=G.d[S.id]=G.d[S.id]||{};if(!d[mk0]){d[mk0]=1;save()}}
+ v.classList.remove('in');void v.offsetWidth;v.classList.add('in');
+ const V={cours:()=>{v.innerHTML=t.c.map(([h,p],i)=>`<div class='card'><h3>${['🔬','💡','⚙️','📌'][i%4]} ${h}</h3><p>${p}</p></div>`).join('');if(t.id==='nutri')imc();vid()},map:()=>mindmap(t),anim:()=>anim(t),sim:()=>sim(t),cards:()=>cards(t),quiz:()=>quiz(t),ai:()=>chat(t)};
+ (V[S.tab]||(()=>{S.tab='cours';render()}))();
+}
+
+/* BPH Révision — progress
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+const COIN='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAASFBMVEVlWVyRbVWmjE3rkTXWpUZHO2E1NV7WbCj+0DqxlT+uWTnAZUIAAAD+oEz+zDgzNm3cZij8nEvgZif5t0JLR2P3x0Pkdi74ujqGtJ58AAAAGHRSTlP///////////////8A///////////////WCLACAAADpElEQVR42pWXi5KsKAxAA2jP3LsL3bz0//90IQlIFJ1ZqmuqZMwhT0zg34cFkFL9Pb5zL7y++3olUP8PAPA+L4DfA7r4C4oV66szfgdgaVAmZldWzotWCfcm7jjv6Ca+OLkW+kf6AZBuxAcEPACa6TqTyG54CQTcAjhuiY8324dWCIEZ+Uo4HhRJv4HeNUXwAITwRdv6TAAhD+Uvnr/X08NmFu+9MVuotG1HM5IkgJD36a1JPoTN2778slV9TCeoC6DKK6veCuW/ivggXwjeF52C6VacAUi1NkEmeeMvgIoIaIYe8wF6/JS3mhywhcUSIFqximM/jQACUDfs7gDI/wZPtNa5E8EHJGA01QCoz7G8TR78bLYDXCmHEVLM2Oru4QZgBTRqFjF/PNtsWxILAnryMAJIgVd1HlnA/i+A6GaEEJoRHcAK5JfGFPDsdzsUkiBsowqAOYQKLK8aA+MbYKzEPBDQiG/gUAJaAJQgGQHtRVHLUxUYwBY4TUGUgN1iBYhwmqpCTmQDAtAC8uF+JGA7WRzPkThUgG6BA/Sh7UnsLkcfRhQV9juAPflgBthqLgDaMAL+SMAsj3pRlG11ANQBGOO1ixiI6qwVQU6AWsn6MGEEjIGMVhR4vSPjGaAvgEGH8v4I8NUJU4Aw2NsolBjd2Lw4APJy9ZhAjIQtd0B3opsGfkTEwQQCpDGM7j5z4iWgxo0awE3ZXAIyqCAA6fsREGMn9GxgQOJqzA82RILmKQAYsNzb0PZOGtgB0MKwTwrQy2tFAtIBSCjWIjamvY9TQN3OnIlkA38KOGlvCsIJ7lJuon6tKxFwvJMnhCg2WznTh8kLk+1UhyhCw5di+zJJFeI0EaUCS7vSSIXVn8I2y0XxwB+G/nWWKkwIe9cADY3vfq2zFxZuZsxTSRyHwPFh4Q4Jiue9CZ+w/0hgD8DQ4lCLYrCx29wPBDcoIJqsf2pHWBH64WogeSX6g6bCWlo5BIC6VyI2+XRqNInA3amCI3n9tThhaPRAdNrwCY2wnPIPmzb33RtmfW22mUDtseKrGq9rt8cY2zciCnnRrSeygtbfFfR1ZvjO1JPr+byABMUt+ke9k85SPiucn9bbiQUHFjKjRrTW+XIwoprMXrORpyrRnLmWyU1pveg/Gmh6S+px6KKppyDYmZ+/4wA6mdvgZupbQX3xrLItCu4Hx+ks2Y5boa7Un34/+l4H3/nY+jB893MfB+en6R1H6DL7J4DH8f8/utXNJmVkfpsAAAAASUVORK5CYII=';
+const coin=(s=20)=>`<img src='${COIN}' width='${s}' height='${s}' alt='' style='vertical-align:middle'>`;
+/* Données de l’élève, enregistrées dans son navigateur (jamais envoyées au serveur).
+   Quand le format change : incrémenter SCHEMA et ajouter une étape dans migrate().
+   Ne jamais changer KEY : cela effacerait la progression de tout le monde. */
+const SCHEMA=4,KEY='bph-g';
+function migrate(g){
+ g=g&&typeof g==='object'?g:{};
+ if(!(g.v>=1))g.v=1;            // v1 : format d’origine (sans numéro de version)
+ if(g.v<3){g.eg={};g.v=3}      // v3 : secrets trouvés (G.eg)
+ if(g.v<4){g.fav={};g.v=4}     // v4 : chapitres favoris (G.fav)
+ // if(g.v<5){ /* transformer les anciennes données ici */ g.v=5 }   // modèle pour une future version
+ g.pts=+g.pts||0;g.best=+g.best||0;if(!g.d||typeof g.d!=='object')g.d={};if(!g.eg||typeof g.eg!=='object')g.eg={};if(!g.fav||typeof g.fav!=='object')g.fav={};if(g.last===undefined)g.last=null;
+ g.v=SCHEMA;return g}
+let G=migrate({});
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)G=migrate(sv)}catch(e){}
+const RK=[[0,'🎓 Stagiaire'],[100,'🩺 Aide-soignant'],[300,'💉 Infirmier'],[600,'🧪 Interne'],[1000,'🏥 Docteur']];
+const ri=()=>{let r=0;RK.forEach((x,k)=>{if(G.pts>=x[0])r=k});return r};
+const rank=()=>RK[ri()][1];
+const updatePts=()=>{$('#pts').innerHTML=`${coin(20)} <b>${G.pts}</b> pts<span class='sep'></span>🔥 ${G.best}<span class='sep'></span>${rank()}`};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+let tt=0;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('s');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('s'),2400)}
+const prog=id=>{const d=G.d[id]||{};return(d.c?1:0)+(d.a?1:0)+(d.f?1:0)+((d.q||0)>=70?1:0)};
+function dash(){
+ clearInterval(timer);const r=ri(),nx=RK[r+1],done=T.filter(t=>prog(t.id)===4).length,pr=nx?(G.pts-RK[r][0])/(nx[0]-RK[r][0])*100:100;
+ $('#view').innerHTML=`<div class='tiles'><div class='tile'><span class='sub'>Points</span><b>${G.pts}</b></div><div class='tile'><span class='sub'>Record de série</span><b>🔥 ${G.best}</b></div><div class='tile'><span class='sub'>Chapitres validés</span><b>${done}/${T.length}</b></div><div class='tile'><span class='sub'>Secrets trouvés</span><b>🥚 ${nEggs()}/4</b></div><div class='tile'><span class='sub'>Rang</span><b style='font-size:1.1rem'>${rank()}</b></div></div>
+ <div class='card'><h3>Prochain rang</h3><div class='pb'><i style='width:${pr}%'></i></div><p class='sub' style='margin-top:6px'>${nx?`Encore ${nx[0]-G.pts} points pour devenir ${nx[1]}.`:'Tu as atteint le rang maximum, bravo !'}</p></div>
+ <div class='card'><h3>Mes chapitres</h3><p class='sub'>Un chapitre est validé quand tu as ouvert le cours, le schéma, les cartes et réussi le quiz à 70 %.</p>${T.map(t=>{const d=G.d[t.id]||{},p=prog(t.id);return`<div class='dr'><div><b>${EM[t.id]} ${t.t}</b> <span class='sub'>${SUBJ[t.s||'bph'][0]} ${t.n}</span><div class='pb' style='margin:6px 0'><i style='width:${p*25}%'></i></div><span class='sub'>${d.c?'✅':'⬜'} Cours · ${d.a?'✅':'⬜'} Schéma · ${d.f?'✅':'⬜'} Cartes · ${d.q!=null?(d.q>=70?'✅':'⬜')+' Quiz '+d.q+' %':'⬜ Quiz'}</span></div><button data-go='${t.id}'>${p?'Continuer':'Commencer'}</button></div>`}).join('')}</div>
+ <div class='row'><button id='rs' class='dg hold'>Maintiens pour tout effacer</button></div>`;
+ fxHold($('#rs'),1200,()=>{G=migrate({});save();updatePts();toast('Progression remise à zéro');setTimeout(dash,500)});
+}
+
+/* BPH Révision — quiz
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+const sh=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let Q=null;
+function mk(t){const sb=x=>x.s||'bph',pool=l=>l.flatMap(x=>x.f.map(c=>c[1])),own=t.f,
+  oth=[...sh(pool(T.filter(x=>x.id!==t.id&&sb(x)===sb(t)))),...sh(pool(T.filter(x=>sb(x)!==sb(t))))];
+ return sh(own).slice(0,8).map(([q,a])=>{const d=[...new Set([...sh(own.map(c=>c[1])),...oth])].filter(x=>x!==a).slice(0,3);return{q,a,o:sh([a,...d])}})}
+function rain(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<n;i++){const e=document.createElement('img'),s=24+Math.random()*16;e.src=COIN;e.alt='';e.className='rc';e.width=s;e.height=s;e.style.left=Math.random()*94+'%';e.style.animationDuration=(1.2+Math.random()*1.2)+'s';e.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+/* Réactions (visages) : dessins originaux du site, utilisés dans les quiz. */
+let FN=0;
+const FACE={happy:['#ffd04d','#e8a400','#a86f00'],grin:['#ffd04d','#e8a400','#a86f00'],joy:['#ffd04d','#e8a400','#a86f00'],star:['#ffd04d','#e8a400','#a86f00'],sad:['#7fbaff','#3f86e6','#235bb0'],angry:['#ff8585','#e04545','#9c2323'],up:['#5b9bff','#2f6fe0','#1c4aa8'],down:['#ff8a7a','#e5483b','#a32a20']};
+const FACE_LABEL={happy:'Visage content',grin:'Grand sourire',joy:'Visage ravi',star:'Yeux étoilés',sad:'Visage triste',angry:'Visage fâché',up:'Pouce levé',down:'Pouce baissé'};
+function face(k,s=48){
+ const [a,b,c]=FACE[k],id='fg'+(++FN),ink='#2a1d00',eye=(x,y)=>`<ellipse cx='${x}' cy='${y}' rx='3.2' ry='4.2' fill='${ink}'/>`,ln=(d,w=3)=>`<path d='${d}' fill='none' stroke='${ink}' stroke-width='${w}' stroke-linecap='round' stroke-linejoin='round'/>`;
+ const star=(x,y,r)=>`<polygon fill='#ff4f86' points='${[...Array(10)].map((_,i)=>{const rr=i%2?r*.45:r,t=Math.PI*i/5-Math.PI/2;return(x+rr*Math.cos(t)).toFixed(1)+','+(y+rr*Math.sin(t)).toFixed(1)}).join(' ')}'/>`;
+ const grin=`<path d='M18 37 Q32 57 46 37 Z' fill='${ink}'/><ellipse cx='32' cy='47' rx='6' ry='2.6' fill='#ff7a8a'/>`;
+ const hand=`<path d='M15 31h9v19h-9z M27 31 L35 14 Q40 12 41 18 L39 26 H50 Q55 26 54 31 L51 45 Q50 50 45 50 H27 Z' fill='#fff'/>`;
+ const F={happy:eye(22,27)+eye(42,27)+ln('M20 38 Q32 50 44 38'),grin:eye(22,26)+eye(42,26)+grin,joy:ln('M16 30 Q22 22 28 30')+ln('M36 30 Q42 22 48 30')+grin,star:star(22,26,8)+star(42,26,8)+grin,
+  sad:eye(22,30)+eye(42,30)+ln('M14 27 L27 21',2.6)+ln('M50 27 L37 21',2.6)+ln('M22 47 Q32 38 42 47')+`<path d='M49 36 Q54 43 49 46 Q44 43 49 36Z' fill='#e6f2ff'/>`,
+  angry:eye(23,30)+eye(41,30)+ln('M14 21 L28 28',3.4)+ln('M50 21 L36 28',3.4)+ln('M22 47 Q32 39 42 47'),
+  up:hand,down:`<g transform='translate(0 64) scale(1 -1)'>${hand}</g>`};
+ return `<svg viewBox='0 0 64 64' width='${s}' height='${s}' role='img' aria-label='${FACE_LABEL[k]}'><defs><radialGradient id='${id}' cx='35%' cy='30%' r='80%'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></radialGradient></defs><circle cx='32' cy='32' r='29' fill='url(#${id})' stroke='${c}' stroke-width='3'/><ellipse cx='24' cy='14' rx='9' ry='4' fill='#fff' opacity='.25'/>${F[k]}</svg>`}
+const mood=s=>s>=8?'star':s>=5?'joy':s>=3?'grin':'happy';
+function emote(k){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const e=document.createElement('div');e.className='emo'+(k==='sad'||k==='angry'||k==='down'?' ko':'');e.setAttribute('aria-hidden','true');e.innerHTML=face(k,76);document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}
+function ans(t,k){const q=Q.l[Q.i],r0=ri(),prev=Q.st;Q.sel=k;let em;
+ if(q.o[k]===q.a){Q.st++;Q.ok++;Q.last='ok';Q.bs=Math.max(Q.bs,Q.st);const bo=Q.st%5===0?25:0,g=10+5*Math.min(Q.st-1,6)+bo;Q.pts+=g;G.pts+=g;G.best=Math.max(G.best,Q.st);if(Q.st===5)egg('mha');
+  em=Q.st>=3?mood(Q.st):'up';
+  Q.msg=`<span class='fb'>${face(em,44)}<span>✅ Bonne réponse ! ${coin(20)} <b>+${g}</b>${bo?' (bonus série 🎉)':''}${Q.st>=2?' · 🔥 série de '+Q.st:''}</span></span>`;
+  rain(Q.st>=3?Math.min(Q.st*2,16):2);
+ }else{Q.st=0;Q.last='ko';em=prev>=3?'angry':'sad';Q.msg=`<span class='fb'>${face(em,44)}<span>❌ Raté${prev>0?', la série est perdue':''}. Bonne réponse : <b>${q.a}</b></span></span>`}
+ save();updatePts();if(ri()>r0)toast('Nouveau rang : '+rank());quiz(t);emote(em);
+}
+function quiz(t){
+ if(!Q||Q.tid!==t.id)Q={tid:t.id,l:mk(t),i:0,st:0,ok:0,pts:0,bs:0,sel:null,msg:'',saved:false,last:null};
+ const v=$('#view');
+ if(Q.i>=Q.l.length){
+  const pc=Math.round(Q.ok/Q.l.length*100),fk=pc>=90?'star':pc>=70?'joy':pc>=40?'happy':'down';
+  if(!Q.saved){Q.saved=true;const d=G.d[t.id]=G.d[t.id]||{};d.q=Math.max(d.q||0,pc);save();if(pc>=70){toast('Quiz réussi : chapitre validé 🎉');rain(12)}setTimeout(()=>emote(fk),0)}
+  v.innerHTML=`<div class='card' style='text-align:center'><div class='pi'>${face(fk,72)}</div><h3>🏁 Quiz terminé</h3><p style='font-size:1.3rem;font-weight:700'>${Q.ok}/${Q.l.length} bonnes réponses · ${pc} %</p><p>${coin(28)} <b>+${Q.pts} points</b> · 🔥 meilleure série : <b>${Q.bs}</b></p><p class='sub' style='margin:8px 0'>${pc>=70?'Bravo, ce chapitre est validé.':'Il faut 70 % pour valider le chapitre. Relis le cours, puis réessaie.'}</p><div class='row' style='justify-content:center'><button class='on' id='rq'>🔁 Rejouer</button><button data-k='cours'>📘 Relire le cours</button></div></div>`;
+  $('#rq').onclick=()=>{Q=null;quiz(t)};return}
+ const q=Q.l[Q.i],a=Q.sel!==null;
+ v.innerHTML=`<div class='row' style='justify-content:space-between;align-items:center'><b class='fb'>${face(Q.last==='ko'?'sad':mood(Q.st),34)}<span>🔥 Série : ${Q.st}</span></b><span class='sub'>Question ${Q.i+1}/${Q.l.length}</span><span>${coin(20)} <b>+${Q.pts}</b></span></div><div class='pb'><i style='width:${Q.i/Q.l.length*100}%'></i></div><div class='card'><h3>❓ ${q.q}</h3>${q.o.map((o,k)=>`<button class='qo ${a?(o===q.a?'ok':k===Q.sel?'ko':''):''}' data-o='${k}' ${a?'disabled':''}>${o}</button>`).join('')}${a?`<div class='cap' role='status' style='margin-top:8px'>${Q.msg}</div><div class='row'><button class='on' id='nq'>${Q.i+1<Q.l.length?'Suivante ▶':'Voir le résultat 🏁'}</button></div>`:''}</div>`;
+ if(a)$('#nq').onclick=()=>{Q.i++;Q.sel=null;quiz(t)};else v.querySelectorAll('.qo').forEach(b=>b.onclick=()=>ans(t,+b.dataset.o));
+}
+
+/* BPH Révision — lexique
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+const nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe');
+const esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TY={p:['Préfixe','pre'],r:['Racine','rac'],s:['Suffixe','suf']};
+function decView(d){return`<div class='dm'>${d[1].map(([k,f,m],i)=>`<div class='pm ${TY[k][1]}' style='animation-delay:${i*.12}s'><b>${f}</b><span class='sub'>${TY[k][0]}</span><span>${m}</span></div>`).join(`<span class='pl'>+</span>`)}</div><p class='df'>➜ <b>${d[0]}</b> : ${d[2]}</p>`}
+function lexique(){clearInterval(timer);const v=$('#view');v.classList.remove('in');void v.offsetWidth;v.classList.add('in');({lex:lxA,build:lxB,dec:lxC}[S.lt]||lxA)()}
+function lxA(){
+ $('#view').innerHTML=`<div class='card'><h3>📖 Lexique de BPH (${LEX.length} termes)</h3><input id='lq' type='search' placeholder='Rechercher un mot…' aria-label='Rechercher dans le lexique' style='width:100%'></div><div class='card' id='ll'></div>`;
+ const all=[...LEX].sort((a,b)=>nz(a[0]).localeCompare(nz(b[0]),'fr')),draw=()=>{const raw=$('#lq').value.trim(),q=nz(raw),_e=eggq(q),r=all.filter(([t,d])=>!q||nz(t+' '+d).includes(q));let h='',L='';
+  r.forEach(([t,d])=>{const l=nz(t)[0].toUpperCase();if(l!==L){L=l;h+=`<h4 class='lt' style='margin-bottom:0'>${l}</h4>`}const k=DEC.findIndex(x=>nz(x[0])===nz(t));h+=`<div class='lx'><b>${t}</b> : ${d}${k>=0?` <button class='mini' data-dec='${k}'>🔍 Décomposer</button>`:''}</div>`});
+  $('#ll').innerHTML=h||`<p>Aucun terme trouvé pour « ${esc(raw)} ». Essaie un autre mot ou efface la recherche.</p>`};
+ $('#lq').oninput=draw;draw();
+}
+function lxB(){
+ const tb=a=>`<table>${a.map(([f,m])=>`<tr><td><b>${f}</b></td><td>${m}</td></tr>`).join('')}</table>`;
+ $('#view').innerHTML=`<div class='card'><h3>🧩 Comment sont construits les termes médicaux</h3><p>Un terme scientifique ou médical se construit avec des <b>racines</b> d’origine grecque ou latine, associées à un <b>préfixe</b> (au début du mot) et/ou à un <b>suffixe</b> (à la fin).</p>${decView(DEC[0])}</div>
+ <div class='card'><h3>🎓 Les questions de terminologie au bac</h3><p><b>Type 1 :</b> donner le terme médical qui correspond à une expression de l’énoncé. <i>Exemple : « difficultés respiratoires » → <b>dyspnées</b>.</i></p><p style='margin-top:8px'><b>Type 2 :</b> décomposer un terme en racines médicales et le définir. <i>Exemple : dyspnées = dys (difficulté) + pnée (respiration) → difficultés respiratoires.</i></p></div>
+ <div class='card'><h3>💡 Conseils pour réussir</h3><p>Chaque élément de réponse est noté séparément : réponds même si c’est incomplet (une racine sur deux, la définition seule…). Évite les surligneurs sur ta copie : elle est numérisée et les couleurs pâles se voient mal. Pour apprendre, entraîne-toi dans les deux sens : retrouver un terme à partir de sa définition, et décomposer un terme pour le définir.</p></div>
+ <div class='card'><h3>🃏 S’entraîner sur les préfixes et suffixes</h3><div id='dr'></div></div>
+ <div class='tw'><div class='card'><h3>Préfixes (début de mot)</h3>${tb(PRE)}</div><div class='card'><h3>Suffixes (fin de mot)</h3>${tb(SUF)}</div></div>`;
+ drill();
+}
+function drill(){
+ const all=[...PRE.map(x=>['préfixe',x[0]+'-',x[1]]),...SUF.map(x=>['suffixe','-'+x[0],x[1]])],q=all[Math.floor(Math.random()*all.length)],rv=Math.random()<.5;
+ $('#dr').innerHTML=`<p class='sub'>${rv?'Quel '+q[0]+' signifie…':'Que signifie ce '+q[0]+' ?'}</p><p style='font-size:1.3rem;font-weight:700;margin:6px 0'>${rv?'« '+q[2]+' »':q[1]}</p><div class='cap' id='dra' role='status' hidden><b>${rv?q[1]:q[2]}</b></div><div class='row'><button class='on' id='drs'>👀 Voir la réponse</button><button id='drn'>Suivant ▶</button></div>`;
+ $('#drs').onclick=()=>{$('#dra').hidden=false};$('#drn').onclick=drill;
+}
+function lxC(){
+ $('#view').innerHTML=`<div class='card' id='dp' aria-live='polite'></div><div class='card'><h3>🔍 Tous les termes (${DEC.length})</h3><div class='row' style='margin-top:0'><input id='dq' type='search' placeholder='Chercher un terme…' aria-label='Chercher un terme' style='flex:1'><button id='dh'>🎲 Au hasard</button></div><div class='row' id='dl'></div></div>`;
+ const ord=DEC.map((d,k)=>k).sort((a,b)=>nz(DEC[a][0]).localeCompare(nz(DEC[b][0]),'fr'));
+ const show=k=>{S.dk=k;const d=DEC[k];$('#dp').innerHTML=k==null?`<h3>🔍 Décomposer un terme</h3><p>Choisis un terme dans la liste ci-dessous : il se découpe en préfixe, racine et suffixe, avec leur sens.</p>`:`<h3>${d[0]}${d[3]?` <span class='sub'>· 📘 exemple du manuel</span>`:''}</h3>${decView(d)}`;
+  document.querySelectorAll('#dl .ch').forEach(b=>b.classList.toggle('on',+b.dataset.dk===k));
+  if(k!=null&&$('#dp').scrollIntoView)$('#dp').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ const draw=()=>{const q=nz($('#dq').value.trim()),_e=eggq(q),r=ord.filter(k=>!q||nz(DEC[k][0]+' '+DEC[k][1].map(p=>p[1]+' '+p[2]).join(' ')).includes(q));
+  $('#dl').innerHTML=r.map(k=>`<button class='ch ${k===S.dk?'on':''}' data-dk='${k}'>${DEC[k][0]}</button>`).join('')||`<p class='sub'>Aucun terme trouvé. Essaie un autre mot ou efface la recherche.</p>`};
+ $('#dq').oninput=draw;$('#dl').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.dk)};$('#dh').onclick=()=>show(Math.floor(Math.random()*DEC.length));
+ draw();show(S.dk);
+}
+
+/* BPH Révision — study
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+function vid(){const d=document.createElement('div');d.className='card';d.innerHTML=`<h3>🎥 Pour aller plus loin</h3><p>Chaîne YouTube d’une professeure de BPH en ST2S : des notions de biologie humaine expliquées avec des schémas simples.</p><div class='row'><a href='https://www.youtube.com/@Lecoursdebio' target='_blank' rel='noopener noreferrer'><button class='on'>▶ Le cours de bio</button></a></div><p class='sub'>Cherche le titre du chapitre dans la chaîne.</p>`;$('#view').appendChild(d)}
+function imc(){const d=document.createElement("div");d.className="card";d.innerHTML=`<h3>🧮 Calculateur d’IMC</h3><div class="in" style="margin-bottom:8px"><input id="kg" type="number" inputmode="decimal" placeholder="Poids (kg)"><input id="cm" type="number" inputmode="decimal" placeholder="Taille (cm)"></div><div class="cap" id="ir">IMC = P (kg) / T² (m)</div>`;$("#view").appendChild(d);
+ const u=()=>{const p=+$("#kg").value,h=+$("#cm").value/100;if(!p||!h){$("#ir").textContent="IMC = P (kg) / T² (m)";return}const i=p/(h*h),s=i<18.5?"Insuffisance pondérale (maigreur)":i<25?"Valeurs normales":i<30?"Surpoids":i<35?"Obésité modérée":i<40?"Obésité sévère":"Obésité morbide";$("#ir").textContent="IMC = "+i.toFixed(1)+" kg/m² → "+s+". À interpréter avec prudence (inadapté pour la grossesse et les athlètes)."};
+ $("#kg").oninput=u;$("#cm").oninput=u}
+function mindmap(t){
+ const [c,...br]=t.m,cx=420,cy=280;let s=`<svg viewBox="0 0 840 560" width="100%" role="img" aria-label="Carte mentale : ${c}">`;
+ br.forEach(([l,lv],i)=>{
+  const a=i*2*Math.PI/br.length-Math.PI/2,bx=cx+135*Math.cos(a),by=cy+105*Math.sin(a),col=["#0e7c86","#e5484d","#d98a00","#7a5af8"][i%4];
+  s+=`<line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="3"/>`;
+  lv.forEach((w,j)=>{
+   const b=a+(j-(lv.length-1)/2)*0.34,lx=cx+265*Math.cos(b),ly=cy+215*Math.sin(b),r=Math.cos(b)>=0;
+   s+=`<line x1="${bx}" y1="${by}" x2="${lx}" y2="${ly}" stroke="${col}" stroke-width="1.5"/><text x="${lx+(r?6:-6)}" y="${ly+4}" text-anchor="${r?"start":"end"}" font-size="13">${w}</text>`;
+  });
+  s+=`<rect x="${bx-58}" y="${by-16}" width="116" height="32" rx="16" fill="${col}"/><text x="${bx}" y="${by+5}" text-anchor="middle" font-size="13" font-weight="600" style="fill:#fff">${l}</text>`;
+ });
+ s+=`<ellipse cx="${cx}" cy="${cy}" rx="70" ry="34" style="fill:var(--ac)"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--bg)">${c}</text></svg>`;
+ $("#view").innerHTML=`<div class="card scroll" style="min-width:0"><div style="min-width:620px">${s}</div></div>`;
+}
+function anim(t){
+ const a=t.a,n=a.length,W=800,H=380,pts=a.map((_,i)=>{const g=i*2*Math.PI/n-Math.PI/2;return[W/2+280*Math.cos(g),H/2-20+130*Math.sin(g)]});
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Schéma animé : ${t.t}"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" style="fill:var(--mu)"/></marker></defs>`;
+ pts.forEach((p,i)=>{const q=pts[(i+1)%n];s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${(p[0]+q[0])/2}" y2="${(p[1]+q[1])/2}" stroke="var(--mu)" stroke-width="2" marker-end="url(#ar)"/><line x1="${(p[0]+q[0])/2}" y1="${(p[1]+q[1])/2}" x2="${q[0]}" y2="${q[1]}" stroke="var(--mu)" stroke-width="2"/>`});
+ pts.forEach((p,i)=>{s+=`<g class="nd" id="n${i}"><rect x="${p[0]-68}" y="${p[1]-20}" width="136" height="40" rx="12"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="13" font-weight="600">${a[i][0]}</text></g>`});
+ s+=`<circle id="dot" r="9" cx="0" cy="0" fill="#e5484d"/></svg>`;
+ $("#view").innerHTML=`<div class="card"><div class="scroll"><div style="min-width:560px">${s}</div></div><div class="cap" id="cap"></div><div class="row"><button id="pv">◀</button><button id="pp">⏸ Pause</button><button id="nx">▶</button></div></div>`;
+ let i=0,run=true;
+ const go=k=>{i=(k+n)%n;document.querySelectorAll(".nd").forEach((e,j)=>e.classList.toggle("act",j===i));
+  $("#dot").style.transform=`translate(${pts[i][0]}px,${pts[i][1]}px)`;
+  $("#cap").innerHTML=`<b>🎬 ${i+1}/${n} · ${a[i][0]}</b><br>${a[i][1]}`};
+ go(0);
+ const tick=()=>{clearInterval(timer);timer=setInterval(()=>run&&go(i+1),3200)};tick();
+ $("#pv").onclick=()=>{go(i-1);tick()};$("#nx").onclick=()=>{go(i+1);tick()};
+ $("#pp").onclick=e=>{run=!run;e.target.textContent=run?"⏸ Pause":"▶ Lecture"};
+}
+function cards(t){
+ const f=t.f,[q,r]=f[S.fc];
+ $('#view').innerHTML=`<div class='card fc' id='fc' role='button' tabindex='0' aria-label='Carte ${S.fc+1} sur ${f.length}. Appuie pour retourner.'><div>${S.flip?`<b style='color:var(--ac)'>✅ Réponse</b><br>${r}`:`<span class='sub'>❓ Question ${S.fc+1}/${f.length}</span><br><b>${q}</b>`}</div></div><p class='sub' style='text-align:center'>Touche la carte (ou appuie sur Entrée) pour la retourner</p><div class='row' style='justify-content:center'><button id='a'>◀ Précédente</button><button id='b'>Suivante ▶</button></div>`;
+ const fl=()=>{S.flip=!S.flip;cards(t);$('#fc').focus()};
+ $('#fc').onclick=fl;$('#fc').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl()}};
+ $('#a').onclick=()=>{S.fc=(S.fc+f.length-1)%f.length;S.flip=false;cards(t)};
+ $('#b').onclick=()=>{S.fc=(S.fc+1)%f.length;S.flip=false;cards(t)};
+}
+
+/* BPH Révision — sims
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+const SL={arm:'💪 Bras en mouvement',sarc:'🔬 Sarcomère',bal:'⚖️ Bilan énergétique'},SIM={cont:['arm','sarc'],nutri:['bal']};
+const pc=x=>Math.round(x*100),ov=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c));
+const bar=(l,v,c)=>`<div style='display:flex;align-items:center;gap:8px;font-size:.85rem;margin:3px 0'><span style='width:150px'>${l}</span><div style='flex:1;height:10px;background:var(--ac2);border-radius:6px;overflow:hidden'><div style='width:${v}%;height:100%;background:${c}'></div></div><b style='width:42px;text-align:right'>${v}%</b></div>`;
+function sim(t){
+ clearInterval(timer);const ks=SIM[t.id];if(!ks.includes(S.sk))S.sk=ks[0];const k=S.sk;
+ const ctl=SIMX[k]?"<div id='ctl'></div>":k==='bal'?[['mb','Métabolisme basal',1200,2400,1600],['me','Métabolisme extra-basal (activité)',0,1500,500],['ap','Apports alimentaires',1200,4000,2100]].map(([i,l,a,b,v])=>`<div style='margin:6px 0'><label>${l} : <b id='${i}v'>${v}</b> kcal</label><input type='range' id='${i}' min='${a}' max='${b}' step='50' value='${v}' style='width:100%'></div>`).join(''):`<div class='in'><button id='pl'>▶ Lecture</button><input id='sl' type='range' min='0' max='100' value='0'></div>`;
+ $('#view').innerHTML=`<div class='row'>${ks.length>1?ks.map(x=>`<button class='${k===x?'on':''}' data-s='${x}'>${SL[x]}</button>`).join(''):''}</div><div class='card'><h3>🎮 ${SL[k]}</h3><svg id='fig' viewBox='0 0 400 ${SIMH[k]||(k==='arm'?300:k==='bal'?260:240)}' width='100%' style='max-height:330px' role='img' aria-label='Simulation interactive'></svg>${ctl}<div id='bars' style='margin:10px 0'></div><div class='cap' id='sc'></div></div>`;
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.sk=b.dataset.s;sim(t)});
+ if(SIMX[k])SIMX[k]();else if(k==='bal')bal();else player(k==='arm'?arm:sarc);
+}
+function player(draw){
+ let p=0,d=0,run=false,hold=0,go=1,ng=-1;
+ const sl=$('#sl'),bt=$('#pl'),set=(v,dd)=>{p=v;d=dd;sl.value=Math.round(v*100);draw(p,d,run)};
+ sl.oninput=()=>{const v=sl.value/100;set(v,v>p?1:v<p?-1:0)};
+ bt.onclick=()=>{run=!run;bt.textContent=run?'⏸ Pause':'▶ Lecture'};
+ timer=setInterval(()=>{if(!run)return;
+  if(hold>0){hold--;set(p,0);if(!hold)go=ng;return}
+  const n=Math.max(0,Math.min(1,p+go*.02));set(n,go);
+  if(n>=1){hold=30;ng=-1}else if(n<=0){hold=10;ng=1}},40);
+ draw(0,0,false);
+}
+function arm(p,d,run){
+ const th=140*p,r=th*Math.PI/180,E=[130,165];
+ const b=Math.min(1,.15+.8*Math.sin(p*Math.PI/2))*(d<0?.7:1),tr=(.05+.1*(1-p))*(d<0?2.5:1),de=.2,av=.1+.3*p;
+ $('#fig').innerHTML=(()=>{
+ const f=x=>x.toFixed(1),O=[142,78],D=[Math.sin(r),Math.cos(r)],N=[Math.cos(r),-Math.sin(r)];
+ const I=[E[0]+24*D[0]+12*N[0],E[1]+24*D[1]+12*N[1]],M=[O[0]+.82*(I[0]-O[0]),O[1]+.82*(I[1]-O[1])];
+ const gl=a=>`filter:drop-shadow(0 0 ${f(a*9)}px rgba(255,80,60,${f(.2+.7*a)}))`;
+ const sp=(A,B,w,a)=>{const m=[(A[0]+B[0])/2,(A[1]+B[1])/2],l=Math.hypot(B[0]-A[0],B[1]-A[1])||1,q=[-(B[1]-A[1])/l,(B[0]-A[0])/l],a0=f(A[0])+','+f(A[1]),b0=f(B[0])+','+f(B[1]);
+  const c=k=>f(m[0]+q[0]*2*w*k)+','+f(m[1]+q[1]*2*w*k);
+  let s=`<path d='M${a0} Q${c(1)} ${b0} Q${c(-1)} ${a0}Z' fill='url(#mg)' stroke='#5a1414' stroke-width='1' style='${gl(a)}'/>`;
+  [-.6,-.3,0,.3,.6].forEach(k=>{s+=`<path d='M${a0} Q${c(k)} ${b0}' fill='none' stroke='rgba(60,0,0,.35)' stroke-width='.8'/>`});
+  return s+`<path d='M${a0} Q${c(.5)} ${b0}' fill='none' stroke='rgba(255,220,200,.35)' stroke-width='2' stroke-linecap='round'/>`};
+ const O2=[120,80],I2=[E[0]-12*N[0]-4*D[0],E[1]-12*N[1]-4*D[1]],M2=[O2[0]+.85*(I2[0]-O2[0]),O2[1]+.85*(I2[1]-O2[1])];
+ const tend=(A,B)=>`<line x1='${f(A[0])}' y1='${f(A[1])}' x2='${f(B[0])}' y2='${f(B[1])}' stroke='#f2e6d8' stroke-width='3' stroke-linecap='round'/>`;
+ let dl='';[-.6,-.3,0,.3,.6].forEach(k=>{dl+=`<path d='M${130+k*10},38 Q${130+k*50},60 ${130+k*32},80' fill='none' stroke='rgba(60,0,0,.35)' stroke-width='.8'/>`});
+ return `<defs><linearGradient id='sk' x1='0' x2='1'><stop offset='0' stop-color='#b27a58'/><stop offset='.4' stop-color='#ecc3a3'/><stop offset='.75' stop-color='#d39e7d'/><stop offset='1' stop-color='#9a6446'/></linearGradient><linearGradient id='mg' x1='0' x2='1'><stop offset='0' stop-color='#6e1717'/><stop offset='.35' stop-color='#d2473a'/><stop offset='.6' stop-color='#e8705c'/><stop offset='1' stop-color='#7d1d1b'/></linearGradient><filter id='tx'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' result='t'/><feColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0 0 0 0' result='a'/><feComposite in='a' in2='SourceAlpha' operator='in' result='g'/><feMerge><feMergeNode in='SourceGraphic'/><feMergeNode in='g'/></feMerge></filter></defs><g ${run?'':`filter='url(#tx)'`}><path d='M113,52 C110,100 115,140 116,172 L144,172 C145,140 149,100 147,52 Z' fill='url(#sk)'/><circle cx='130' cy='165' r='15' fill='url(#sk)'/><g transform='translate(${E[0]} ${E[1]}) rotate(${f(-th)})'><path d='M-14,-8 C-15,30 -11,75 -8,108 L8,108 C11,75 15,30 14,-8 Z' fill='url(#sk)'/><ellipse cx='0' cy='116' rx='11' ry='15' fill='url(#sk)'/><ellipse cx='-10' cy='108' rx='4' ry='9' fill='url(#sk)'/>${sp([9,2],[6,64],5+av*6,av)}</g>${tend(M,I)}${tend(M2,I2)}${sp(O,M,7+b*10,b)}${sp(O2,M2,9-p*2+tr*14,tr)}<ellipse cx='130' cy='58' rx='24' ry='21' fill='url(#mg)' stroke='#5a1414' style='${gl(de)}'/>${dl}</g><text x='12' y='16' font-size='12'>Face avant : biceps</text><text x='12' y='32' font-size='12'>Face arrière : triceps</text><text x='232' y='290' font-size='13' font-weight='700'>Angle du coude : ${Math.round(th)}°</text>`;
+})();
+ $('#bars').innerHTML=bar('Biceps',pc(b),'#e5484d')+bar('Triceps',pc(tr),'#e5484d')+bar('Deltoïde (épaule)',pc(de),'#e5484d')+bar('Avant-bras',pc(av),'#e5484d');
+ $('#sc').innerHTML=d>0?'<b>Montée (contraction concentrique)</b> : le biceps se raccourcit (ses sarcomères raccourcissent) et plie le coude ; le triceps, son antagoniste, se relâche.':d<0?'<b>Descente (contraction excentrique)</b> : le biceps reste actif et s’allonge en freinant le mouvement ; le triceps aide à le contrôler.':p>.9?'<b>Maintien (contraction isométrique)</b> : le biceps reste fortement contracté pour tenir le bras plié.':'<b>Repos</b> : bras tendu, muscles peu actifs. Appuie sur Lecture ou déplace le curseur.';
+}
+function sarc(p){
+ const L=260-80*p,z0=70,z1=z0+L,cx=z0+L/2,m0=cx-60,m1=cx+60;
+ const cov=(ov(z0,z0+100,m0,m1)+ov(z1-100,z1,m0,m1)-ov(Math.max(z0,z1-100),Math.min(z0+100,z1),m0,m1))/120;
+ let s=`<line x1='${z0}' y1='40' x2='${z0}' y2='200' style='stroke:var(--mu)' stroke-width='4'/><line x1='${z1}' y1='40' x2='${z1}' y2='200' style='stroke:var(--mu)' stroke-width='4'/>`;
+ [70,120,170].forEach(y=>{s+=`<line x1='${z0}' y1='${y}' x2='${z0+100}' y2='${y}' stroke='#f59e0b' stroke-width='5' stroke-linecap='round'/><line x1='${z1}' y1='${y}' x2='${z1-100}' y2='${y}' stroke='#f59e0b' stroke-width='5' stroke-linecap='round'/>`});
+ [95,145].forEach(y=>{s+=`<line x1='${m0}' y1='${y}' x2='${m1}' y2='${y}' stroke='#a855c7' stroke-width='12' stroke-linecap='round'/>`;for(let x=m0+8;x<m1-4;x+=12){s+=`<circle cx='${x}' cy='${y-9}' r='3' fill='#d28ae8'/><circle cx='${x+6}' cy='${y+9}' r='3' fill='#d28ae8'/>`}});
+ s+=`<text x='${z0-26}' y='34' font-size='12'>Strie Z</text><text x='${z1-26}' y='34' font-size='12'>Strie Z</text><line x1='${z0}' y1='218' x2='${z1}' y2='218' style='stroke:var(--ac)' stroke-width='2'/><text x='${cx}' y='236' text-anchor='middle' font-size='13' font-weight='700'>Sarcomère</text><text x='8' y='14' font-size='12'>🟠 actine (fin)   🟣 myosine (épais)</text>`;
+ $('#fig').innerHTML=s;
+ $('#bars').innerHTML=bar('Raccourcissement',pc(p),'#a855c7')+bar('Myosine couverte par l’actine',pc(cov),'#f59e0b');
+ $('#sc').innerHTML=p<.1?'<b>État relâché</b> : sarcomère long, les myofilaments se chevauchent peu.':p>.9?'<b>État contracté</b> : sarcomère raccourci, actine et myosine fortement interpénétrées.':'<b>Contraction en cours</b> : les myofilaments d’actine et de myosine <b>glissent</b> les uns sur les autres. Leur longueur ne change pas : c’est le sarcomère qui raccourcit.';
+}
+function bal(){
+ const g=i=>+$('#'+i).value,u=()=>{
+  ['mb','me','ap'].forEach(i=>$('#'+i+'v').textContent=g(i));
+  const dep=g('mb')+g('me'),ap=g('ap'),b=ap-dep,a=-Math.max(-1,Math.min(1,b/800))*14;
+  $('#fig').innerHTML=`<polygon points='200,150 170,205 230,205' style='fill:var(--ac)'/><g transform='rotate(${a} 200 150)'><line x1='70' y1='150' x2='330' y2='150' style='stroke:var(--tx)' stroke-width='5' stroke-linecap='round'/><line x1='70' y1='150' x2='70' y2='180' style='stroke:var(--mu)' stroke-width='2'/><line x1='330' y1='150' x2='330' y2='180' style='stroke:var(--mu)' stroke-width='2'/><rect x='30' y='180' width='80' height='12' rx='6' fill='#f59e0b'/><rect x='290' y='180' width='80' height='12' rx='6' fill='#3b82f6'/><text x='70' y='132' text-anchor='middle' font-size='13' font-weight='700'>Apports</text><text x='330' y='132' text-anchor='middle' font-size='13' font-weight='700'>Dépenses</text><text x='70' y='212' text-anchor='middle' font-size='12'>${ap} kcal</text><text x='330' y='212' text-anchor='middle' font-size='12'>${dep} kcal</text></g>`;
+  $('#sc').innerHTML=`<b>Bilan = ${b>0?'+':''}${b} kcal/j</b> → ${Math.abs(b)<100?'apports ≈ dépenses : <b>poids stable</b>.':b>0?'apports &gt; dépenses : <b>prise de poids</b>.':'apports &lt; dépenses : <b>perte de poids</b>.'}<br>Dépense énergétique totale = métabolisme basal + extra-basal = ${dep} kcal (≈ ${Math.round(dep*4.2)} kJ, car 1 cal = 4,2 kJ).`;
+ };
+ ['mb','me','ap'].forEach(i=>$('#'+i).oninput=u);u();
+}
+
+/* BPH Révision — simulations de physique-chimie : loi de Wien, distance d’arrêt, échelle de pH.
+   Les calculs sont des fonctions pures (testées dans tests/ui.test.js). Script classique : voir index.html. */
+const fr=(x,n=1)=>x.toFixed(n).replace('.',',');
+const SUPS={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const sci=x=>{if(!(x>0))return'0';const e=Math.floor(Math.log10(x)+1e-9),m=x/Math.pow(10,e);return fr(m,1)+'×10'+String(e).replace(/./g,c=>SUPS[c])};
+const fnm=nm=>nm<1000?Math.round(nm)+' nm':fr(nm/1000,2)+' µm';
+/* --- Loi de Wien : λmax = B / T --- */
+const WB=2.9e-3,wienL=T=>WB/T;
+/* --- Distance d’arrêt : dR = v·tR ; dF = k·V² (V en km/h), k ajusté sur le tableau du TP (sol sec 10,3 m à 40 km/h ; mouillé 15,0 m) --- */
+const KF={sec:10.3/1600,wet:15/1600};
+function stopCalc(V,road,tr,d,m){const v=V/3.6,dR=v*tr,dF=KF[road]*V*V,dA=dR+dF,ok=dA<=d;let vf=0;if(!ok){const s=d-dR;vf=s<=0?V:V*Math.sqrt(Math.max(0,1-s/dF))}return{dR,dF,dA,ok,left:d-dA,vf,Ec:.5*m*v*v,Ef:.5*m*Math.pow(vf/3.6,2)}}
+Object.assign(SL,{wien:'🌈 Loi de Wien',arret:'🚗 Distance d’arrêt',ph:'🧪 Échelle de pH'});
+Object.assign(SIM,{onde:['wien'],ec:['arret'],acid:['ph']});
+const SIMX={wien:wienSim,arret:stopSim,ph:phSim},SIMH={wien:260,arret:240,ph:200};
+function wienSim(){
+ const lo=250,hi=15000,T2p=T=>Math.round(100*Math.log(T/lo)/Math.log(hi/lo)),p2T=p=>Math.round(lo*Math.pow(hi/lo,p/100));let Tx=310;
+ $('#ctl').innerHTML=`<div style='margin:8px 0'><label>Température : <b id='wt'></b></label><input type='range' id='wr' min='0' max='100' value='${T2p(310)}' style='width:100%'></div><div class='row' id='wp'>${[['Corps humain',310],['Lave',1500],['Soleil',5800],['Étoile bleue',10000]].map(([l,t])=>`<button class='mini' data-w='${t}'>${l} · ${t} K</button>`).join('')}</div>`;
+ const draw=()=>{
+  const T=Tx||p2T(+$('#wr').value),L=wienL(T),nm=L*1e9,X=l=>30+(Math.log10(l)+7)/3*340,c2=1.4388e-2,B=l=>Math.pow(l,-5)/(Math.exp(c2/(l*T))-1),Bm=B(2.898e-3/T);
+  let pts='';for(let i=0;i<=120;i++){const l=Math.pow(10,-7+3*i/120);pts+=X(l).toFixed(1)+','+(210-165*B(l)/Bm).toFixed(1)+' '}
+  const x0=X(4e-7),x1=X(8e-7),xm=Math.min(370,Math.max(30,X(L)));
+  $('#wt').textContent=T+' K ('+(T-273)+' °C)';
+  $('#fig').innerHTML=`<defs><linearGradient id='vg'><stop offset='0' stop-color='#8b5cf6'/><stop offset='.25' stop-color='#3b82f6'/><stop offset='.5' stop-color='#22c55e'/><stop offset='.75' stop-color='#facc15'/><stop offset='1' stop-color='#ef4444'/></linearGradient></defs><rect x='${x0.toFixed(1)}' y='40' width='${(x1-x0).toFixed(1)}' height='170' fill='url(#vg)' opacity='.45'/><line x1='30' y1='210' x2='370' y2='210' style='stroke:var(--mu)' stroke-width='2'/><polyline points='${pts}' fill='none' stroke='#f0932b' stroke-width='3' stroke-linejoin='round'/><line x1='${xm.toFixed(1)}' y1='40' x2='${xm.toFixed(1)}' y2='210' style='stroke:var(--tx)' stroke-width='1.5' stroke-dasharray='4 3'/><text x='${xm.toFixed(1)}' y='32' text-anchor='${xm>300?'end':xm<90?'start':'middle'}' font-size='13' font-weight='700'>λmax = ${fnm(nm)}</text>${[[1e-7,'100 nm'],[1e-6,'1 µm'],[1e-5,'10 µm'],[1e-4,'100 µm']].map(([l,t])=>`<text x='${X(l).toFixed(1)}' y='228' text-anchor='middle' font-size='11'>${t}</text>`).join('')}<text x='${((x0+x1)/2).toFixed(1)}' y='198' text-anchor='middle' font-size='11'>visible</text><text x='${((30+x0)/2).toFixed(1)}' y='198' text-anchor='middle' font-size='11'>UV</text><text x='${((x1+370)/2).toFixed(1)}' y='198' text-anchor='middle' font-size='11'>infrarouge</text><text x='200' y='250' text-anchor='middle' font-size='11'>longueur d’onde λ (échelle logarithmique)</text>`;
+  const dom=nm<400?'<b>ultraviolet</b> (λ &lt; 400 nm)':nm<=800?'<b>visible</b> (400 à 800 nm)':nm<1400?'<b>infrarouge IR-A</b> (800 à 1 400 nm)':nm<3000?'<b>infrarouge IR-B</b> (1 400 à 3 000 nm)':'<b>infrarouge IR-C</b> (au-delà de 3 000 nm)';
+  $('#bars').innerHTML='';
+  $('#sc').innerHTML=`T = ${T} K → λmax = B / T = 2,9×10⁻³ / ${T} = ${sci(L)} m ≈ ${fnm(nm)}.<br>Le maximum d’intensité est dans le domaine ${dom}.`};
+ $('#wr').oninput=()=>{Tx=null;draw()};
+ $('#wp').onclick=e=>{const b=e.target.closest('button');if(b){Tx=+b.dataset.w;$('#wr').value=T2p(Tx);draw()}};
+ draw();
+}
+function stopSim(){
+ const st={V:40,road:'sec',tr:1,d:25,m:1400};
+ $('#ctl').innerHTML=`<div style='margin:6px 0'><label>Vitesse : <b id='av'></b> km/h</label><input type='range' id='sv' min='20' max='150' step='5' value='40' style='width:100%'></div><div style='margin:6px 0'><label>Temps de réaction tR : <b id='at'></b> s <span class='sub'>(1,0 s en moyenne ; alcool, téléphone… l’augmentent)</span></label><input type='range' id='st' min='0.5' max='3' step='0.1' value='1' style='width:100%'></div><div style='margin:6px 0'><label>Distance de l’obstacle : <b id='ad'></b> m</label><input type='range' id='sd' min='10' max='150' step='5' value='25' style='width:100%'></div><div class='row' id='sb'><button data-road='sec' class='on'>☀️ Sol sec</button><button data-road='wet'>🌧️ Sol mouillé</button><button data-mass='1400' class='on'>🚗 Voiture 1,4 t</button><button data-mass='7500'>🚚 Camion 7,5 t</button></div>`;
+ const draw=()=>{
+  const r=stopCalc(st.V,st.road,st.tr,st.d,st.m),mx=Math.max(st.d*1.15,r.dA*1.05,30),X=m=>30+m/mx*340,xd=X(st.d),xr=X(r.dR),xa=X(r.dA);
+  $('#av').textContent=st.V;$('#at').textContent=fr(st.tr);$('#ad').textContent=st.d;
+  $('#fig').innerHTML=`<rect x='30' y='120' width='340' height='36' style='fill:var(--ac2);stroke:var(--bd)'/><line x1='30' y1='138' x2='370' y2='138' style='stroke:var(--mu)' stroke-dasharray='10 8'/><rect x='2' y='124' width='28' height='16' rx='5' fill='#4f8df5'/><circle cx='10' cy='144' r='4' style='fill:var(--tx)'/><circle cx='23' cy='144' r='4' style='fill:var(--tx)'/><rect x='30' y='96' width='${(xr-30).toFixed(1)}' height='12' fill='#f0932b'/><rect x='${xr.toFixed(1)}' y='96' width='${(xa-xr).toFixed(1)}' height='12' fill='#e5484d'/><text x='${((30+xr)/2).toFixed(1)}' y='88' text-anchor='middle' font-size='11'>dR ${fr(r.dR)} m</text><text x='${((xr+xa)/2).toFixed(1)}' y='74' text-anchor='middle' font-size='11'>dF ${fr(r.dF)} m</text><rect x='${(xd-4).toFixed(1)}' y='100' width='8' height='62' rx='2' fill='${r.ok?'#2f9e6b':'#d92d3a'}'/><text x='${xd.toFixed(1)}' y='180' text-anchor='middle' font-size='11'>obstacle : ${st.d} m</text><text x='30' y='210' font-size='13' font-weight='700'>dA = dR + dF = ${fr(r.dA)} m</text>${r.ok?'':`<text x='${xd.toFixed(1)}' y='94' text-anchor='middle' font-size='22'>💥</text>`}`;
+  $('#bars').innerHTML=bar('Part de dR (réaction) dans dA',pc(r.dR/r.dA),'#f0932b')+bar('Part de dF (freinage) dans dA',pc(r.dF/r.dA),'#e5484d');
+  const e0=`Énergie cinétique au départ : Ec = ½ × m × v² = <b>${Math.round(r.Ec/1000)} kJ</b> (m = ${fr(st.m/1000)} t).`;
+  $('#sc').innerHTML=r.ok?`✅ <b>La voiture s’arrête à temps</b> : dA = ${fr(r.dR)} + ${fr(r.dF)} = ${fr(r.dA)} m, il reste ${fr(r.left)} m avant l’obstacle.<br>${e0}`:`❌ <b>Elle ne s’arrête pas à temps</b> : dA = ${fr(r.dA)} m &gt; ${st.d} m. Choc à environ <b>${Math.round(r.vf)} km/h</b>, avec une énergie d’environ ${Math.round(r.Ef/1000)} kJ.<br>${e0}`;
+  document.querySelectorAll('#sb button').forEach(x=>x.classList.toggle('on',x.dataset.road?x.dataset.road===st.road:x.dataset.mass===String(st.m)))};
+ [['sv','V'],['st','tr'],['sd','d']].forEach(([id,k])=>{$('#'+id).oninput=()=>{st[k]=+$('#'+id).value;draw()}});
+ $('#sb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.road)st.road=b.dataset.road;if(b.dataset.mass)st.m=+b.dataset.mass;draw()};
+ draw();
+}
+const PHS=[['HCl',0],['Jus de citron',2],['Vinaigre',3],['Jus de tomate',4],['Café',5],['Eau pure',7],['Eau de mer',8],['Bicarbonate',9],['Savon',10],['Ammoniaque',11],['Soude (NaOH)',14]];
+const PHC=[[0,[229,48,58]],[2,[240,98,52]],[4,[243,165,48]],[6,[190,200,60]],[7,[63,174,82]],[8,[40,170,150]],[10,[58,111,216]],[12,[88,80,190]],[14,[106,63,176]]];
+function phSim(){
+ $('#ctl').innerHTML=`<div style='margin:8px 0'><label>pH : <b id='pv'></b></label><input type='range' id='pr' min='0' max='14' step='0.1' value='7' style='width:100%'></div><div class='row' id='pp'>${PHS.map(([n,p])=>`<button class='mini' data-ph='${p}'>${n} · ${p}</button>`).join('')}</div>`;
+ const draw=()=>{
+  const p=+$('#pr').value,x=20+p/14*360;$('#pv').textContent=fr(p);
+  $('#fig').innerHTML=`<defs><linearGradient id='pg'>${PHC.map(([q,c])=>`<stop offset='${q/14}' stop-color='rgb(${c})'/>`).join('')}</linearGradient></defs><rect x='20' y='84' width='360' height='34' rx='6' fill='url(#pg)' style='stroke:var(--bd)'/>${[...Array(15).keys()].map(i=>`<text x='${20+i/14*360}' y='138' text-anchor='middle' font-size='12'>${i}</text>`).join('')}<polygon points='${x-9},58 ${x+9},58 ${x},80' style='fill:var(--tx)'/><text x='${x}' y='50' text-anchor='middle' font-size='14' font-weight='700'>pH ${fr(p)}</text><text x='100' y='170' text-anchor='middle' font-size='13' font-weight='600'>ACIDE (pH &lt; 7)</text><text x='200' y='188' text-anchor='middle' font-size='13' font-weight='600'>NEUTRE</text><text x='300' y='170' text-anchor='middle' font-size='13' font-weight='600'>BASIQUE (pH &gt; 7)</text>`;
+  const ac=p<6.95,ba=p>7.05,near=PHS.reduce((a,b)=>Math.abs(b[1]-p)<Math.abs(a[1]-p)?b:a);
+  $('#bars').innerHTML='';
+  $('#sc').innerHTML=`<b>Solution ${ac?'acide':ba?'basique':'neutre'}</b> (${ac?'pH &lt; 7':ba?'pH &gt; 7':'pH = 7'}). ${Math.abs(near[1]-p)<=0.6?'Proche de : '+near[0]+' (pH ≈ '+near[1]+').':''}<br><span class='sub'>Pour aller plus loin : [H₃O⁺] = ${sci(Math.pow(10,-p))} mol·L⁻¹ ; [HO⁻] = ${sci(Math.pow(10,p-14))} mol·L⁻¹ ; leur produit vaut Ke = 10⁻¹⁴ à 25 °C.</span>`};
+ $('#pr').oninput=draw;$('#pp').onclick=e=>{const b=e.target.closest('button');if(b){$('#pr').value=b.dataset.ph;draw()}};
+ draw();
+}
+
+/* BPH Révision — chat
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+function chat(t){
+ $("#view").innerHTML=`<div class="card"><h3>✨ DADA AI · ${t.t}</h3><div class="sub" style="margin-bottom:8px">Pose une question sur le cours ou demande un quiz. N’écris pas d’informations personnelles.</div><div class="msgs" id="ms" aria-live="polite"></div><div class="row" id="sg"><button>Explique-moi simplement</button><button>Fais-moi un quiz de 3 questions</button></div><div class="in"><input id="q" placeholder="Ta question… 🤔"><button id="go" class="on">Envoyer</button></div></div>`;
+ const ms=$("#ms");
+ const add=(c,x)=>{const d=document.createElement("div");d.className="m "+c;d.textContent=x;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d};
+ S.hist.forEach(([r,x])=>add(r,x));
+ if(!S.hist.length)add("a","👋 Salut, je suis DADA AI ! Je t’aide à réviser « "+t.t+" ». Que veux-tu savoir ?");
+ let busy=false;
+ async function send(txt){
+  if(busy)return;if(!txt){toast('Écris d’abord ta question.');return}busy=true;add("u",txt);S.hist.push(["u",txt]);$("#q").value="";
+  const d=add("a","…"),ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),30000);
+  try{
+   const ctx=t.c.map(([h,p])=>h+" : "+p.replace(/<[^>]+>/g,"")).join("\n").slice(0,6000);
+   const sample=await claude.use("sample");
+   if(!sample){d.textContent="DADA AI n’est pas disponible pour le moment. Recharge la page ou réessaie plus tard.";clearTimeout(to);busy=false;return}
+   const prompt="Tu es DADA AI, tuteur bienveillant pour des lycéens de 1ère et Terminale (BPH et physique-chimie, filière ST2S). Réponds en français, de façon claire, courte et exacte. Chapitre : "+t.t+".\nCours de référence :\n"+ctx+"\n\nConversation :\n"+S.hist.map(([k,x])=>(k==="u"?"Élève":"DADA AI")+" : "+x).join("\n")+"\nDADA AI :";
+   const res=await sample(prompt,{modelTier:"quick",cache:false,onText:({text})=>{d.textContent=text;ms.scrollTop=ms.scrollHeight}});
+   d.textContent=res.text;S.hist.push(["a",res.text])
+  }catch(e){d.textContent="DADA AI n’a pas pu répondre. Vérifie ta connexion, puis envoie ta question de nouveau."}
+  clearTimeout(to);busy=false;ms.scrollTop=ms.scrollHeight;
+ }
+ $("#go").onclick=()=>send($("#q").value.trim());
+ $("#q").onkeydown=e=>{if(e.key==="Enter")send($("#q").value.trim())};
+ $("#sg").onclick=e=>{if(e.target.tagName==="BUTTON")send(e.target.textContent)};
+}
+
+/* BPH Révision — secrets cachés (clins d’œil à quelques mangas). Chaque secret rapporte des points UNE seule fois (G.eg).
+   Rien n’est copié : uniquement des mots-clés, des emojis et des textes originaux. */
+const EGGS={bl:['⚔️ Bankai ! Ta puissance spirituelle explose',100],op:['🏴‍☠️ Trésor trouvé ! Les berries pleuvent',100],mha:['💥 Plus Ultra ! Tu dépasses tes limites',50],snk:['🧱 Les murs tiennent bon… Tatakae !',50]};
+const nEggs=()=>Object.keys(EGGS).filter(k=>G.eg&&G.eg[k]).length;
+function bankai(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.body.classList.add('bankai');setTimeout(()=>document.body.classList.remove('bankai'),4000)}
+function egg(id){
+ if(!G.eg)G.eg={};
+ if(G.eg[id]){if(id==='bl')bankai();return false}
+ G.eg[id]=1;const e=EGGS[id];G.pts+=e[1];save();updatePts();toast(e[0]+' · +'+e[1]+' points ('+nEggs()+'/4 secrets)');rain(10);if(id==='bl')bankai();return true}
+const eggq=q=>{if(q.includes('titan'))egg('snk')};
+/* Bleach : code Konami au clavier, ou 7 appuis rapides sur le logo (téléphone) */
+const KON=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kseq=[];
+addEventListener('keydown',e=>{kseq.push(e.key.length===1?e.key.toLowerCase():e.key);kseq=kseq.slice(-10);if(kseq.join()===KON.join()){kseq=[];egg('bl')}});
+let lg=0,lgt=0;const logo=document.querySelector('.logo');
+if(logo)logo.addEventListener('click',()=>{const n=Date.now();lg=n-lgt<900?lg+1:1;lgt=n;if(lg>=7){lg=0;egg('bl')}});
+/* One Piece : 5 appuis rapides sur la pièce du compteur de points */
+let cn=0,cnt=0;document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#pts img')))return;const n=Date.now();cn=n-cnt<700?cn+1:1;cnt=n;if(cn>=5){cn=0;egg('op')}});
+/* My Hero Academia : série de 5 bonnes réponses (voir quiz.js). Attack on Titan : chercher « titan » dans le lexique (voir lexique.js). */
+
+/* BPH Révision — micro-interactions et favoris (inspirés d’une série de transitions d’interface).
+   Ce fichier ENVELOPPE nav() : il doit être chargé AVANT init.js (qui appelle nav() au démarrage). */
+/* BPH Révision — micro-interactions (inspirées d’une vidéo « 10 transitions »)
+   1 interrupteur écrasé (thème) · 2 maintenir pour confirmer · 3 bouton magnétique · 4 onglet glissant
+   5 chargement qui passe le relais · 6 envoi → barre → « Envoyé » · 7 menu qui part du bouton
+   8 recherche qui s’ouvre (CSS) · 9 inclinaison selon la vitesse · 10 cœur (favoris) */
+const FX_RM=matchMedia('(prefers-reduced-motion: reduce)');
+/* 2. Maintenir pour confirmer */
+function fxHold(b,ms,done){
+ if(!b)return;const LABEL=b.textContent;let p=0,hold=false,last=0,raf=0,fin=false;
+ const frame=n=>{const dt=Math.min(n-last,60);last=n;p=hold?Math.min(1,p+dt/ms):Math.max(0,p-dt/280);b.style.setProperty('--p',p);
+  if(p>=1&&!fin){fin=true;hold=false;raf=0;b.textContent='Effacé ✓';done();return}
+  if(p>0||hold)raf=requestAnimationFrame(frame);else{raf=0;b.textContent=LABEL}};
+ const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
+ const down=e=>{if(fin)return;if(e.type==='pointerdown'&&e.button!==0)return;hold=true;b.textContent='Maintiens…';kick()};
+ const up=()=>{if(fin)return;hold=false;kick()};
+ b.addEventListener('pointerdown',down);
+ ['pointerup','pointerleave','pointercancel','blur'].forEach(k=>b.addEventListener(k,up));
+ b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();down(e)}});
+ b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();up()}});
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('click',()=>{if(!fin)toast('Maintiens le bouton enfoncé pour confirmer')});
+}
+/* 3. Bouton magnétique */
+(()=>{const MG='#mat>button:not(.on),#niv>button:not(.on),#topics>button:not(.on),#tabs>button:not(.on):not(.hrt)';let cur=null;
+ const rel=b=>{if(b){b.style.removeProperty('--mx');b.style.removeProperty('--my')}};
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||FX_RM.matches)return;
+  const b=e.target.closest?e.target.closest(MG):null;if(b!==cur){rel(cur);cur=b}if(!b)return;
+  const r=b.getBoundingClientRect();
+  b.style.setProperty('--mx',((e.clientX-(r.left+r.width/2))*.18).toFixed(1)+'px');
+  b.style.setProperty('--my',((e.clientY-(r.top+r.height/2))*.28).toFixed(1)+'px')},{passive:true});
+ document.documentElement.addEventListener('mouseleave',()=>{rel(cur);cur=null});
+})();
+/* 9. Inclinaison selon la vitesse du curseur (cartes et tuiles) */
+(()=>{const set=new Set();let lx=0,lt=0,vx=0,hot=null,run=false;
+ const loop=()=>{if(run)return;run=true;const f=()=>{vx*=.88;let any=false;
+  set.forEach(el=>{const tg=el===hot?Math.max(-5,Math.min(5,vx*6)):0;el._r=(el._r||0)+(tg-(el._r||0))*.18;
+   if(Math.abs(el._r)<.02&&Math.abs(vx)<.02){el.style.rotate='';el._r=0;set.delete(el)}else{el.style.rotate=el._r.toFixed(2)+'deg';any=true}});
+  if(any)requestAnimationFrame(f);else run=false};requestAnimationFrame(f)};
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||FX_RM.matches)return;
+  const n=performance.now(),dt=n-lt;if(dt>0&&dt<80)vx=vx*.6+((e.clientX-lx)/dt)*.4;lx=e.clientX;lt=n;
+  hot=e.target.closest?e.target.closest('.fc,.tile'):null;if(hot){set.add(hot);loop()}},{passive:true});
+})();
+/* 6. Envoi : le bouton devient une barre, puis « Envoyé » */
+(()=>{const run=()=>{const b=document.getElementById('go');if(!b||b.classList.contains('fxs')||b.classList.contains('fxd'))return;
+  b.classList.add('fxs');setTimeout(()=>{b.classList.remove('fxs');b.classList.add('fxd');b.textContent='Envoyé ✓';
+   setTimeout(()=>{b.classList.remove('fxd');b.textContent='Envoyer'},1100)},800)};
+ const chk=q=>{if(!q||!q.value.trim())return;setTimeout(()=>{if(!q.value.trim())run()},0)};
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#go'))chk(document.getElementById('q'))},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='q')chk(e.target)},true);
+})();
+/* 7. Menu Options : il s’ouvre depuis le bouton */
+(()=>{const o=document.getElementById('opt'),m=document.getElementById('mn');if(!o||!m)return;
+ const items=()=>[...m.querySelectorAll('button')];
+ const close=()=>{m.classList.remove('o');o.setAttribute('aria-expanded','false')};
+ const open=()=>{m.style.transformOrigin=(o.offsetLeft+o.offsetWidth/2-m.offsetLeft)+'px -8px';m.classList.add('o');o.setAttribute('aria-expanded','true');const f=items()[0];if(f)f.focus({preventScroll:true})};
+ o.addEventListener('click',e=>{e.stopPropagation();m.classList.contains('o')?close():open()});
+ document.addEventListener('click',e=>{if(!m.contains(e.target)&&e.target!==o&&!o.contains(e.target))close()});
+ addEventListener('keydown',e=>{if(!m.classList.contains('o'))return;
+  if(e.key==='Escape'){close();o.focus()}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const l=items(),i=l.indexOf(document.activeElement);l[(i+(e.key==='ArrowDown'?1:-1)+l.length)%l.length].focus()}});
+ m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.fx;close();
+  if(a==='dash'){S.dash=true;S.lex=false;nav();scrollTo({top:0,behavior:'smooth'})}
+  else if(a==='lex'){S.lex=true;S.dash=false;nav();scrollTo({top:0,behavior:'smooth'})}
+  else if(a==='theme')document.getElementById('sw').click()});
+})();
+/* 4. Onglet glissant · 5. Chargement qui passe le relais · 10. Cœur (favoris) */
+(()=>{const IDS=['mat','niv','topics','tabs'],prev={};let ready=false,skT=0,skT2=0;
+ const HS="<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>";
+ const put=(p,o)=>{p.style.left=o.l+'px';p.style.top=o.t+'px';p.style.width=o.w+'px';p.style.height=o.h+'px'};
+ function pills(anim){IDS.forEach(id=>{const c=document.getElementById(id);if(!c)return;
+  let p=c.querySelector(':scope>.pill');const b=c.hidden?null:c.querySelector(':scope>button.on');
+  if(!b){if(p)p.remove();c.classList.remove('fxp');prev[id]=null;return}
+  c.classList.add('fxp');const o={l:b.offsetLeft,t:b.offsetTop,w:b.offsetWidth,h:b.offsetHeight};
+  if(!p){p=document.createElement('i');p.className='pill';p.setAttribute('aria-hidden','true');c.prepend(p);
+   if(anim&&prev[id]){put(p,prev[id]);void p.offsetWidth}put(p,o)}
+  else if(anim)put(p,o);
+  else{p.style.transition='none';put(p,o);void p.offsetWidth;p.style.transition=''}
+  prev[id]=o;
+  if(id==='tabs'){if(o.l<c.scrollLeft)c.scrollLeft=o.l-12;else if(o.l+o.w>c.scrollLeft+c.clientWidth)c.scrollLeft=o.l+o.w-c.clientWidth+12}})}
+ function hearts(){const t=document.getElementById('tabs'),tp=document.getElementById('topics');
+  if(!t||t.hidden||S.dash||S.lex||!tp||!tp.children.length)return;
+  const on=!!(G.fav&&G.fav[S.id]);
+  t.insertAdjacentHTML('afterbegin',`<button class='hrt' data-fav='${S.id}' aria-pressed='${on}' aria-label='${on?'Retirer des favoris':'Ajouter aux favoris'}' title='Favori'>${HS}<span>Favori</span></button>`);
+  tp.querySelectorAll('button').forEach(b=>{if(G.fav&&G.fav[b.dataset.t])b.insertAdjacentHTML('beforeend',' <span class="fv">♥</span>')})}
+ function skeleton(){const v=document.getElementById('view');if(!v||FX_RM.matches)return;
+  clearTimeout(skT);clearTimeout(skT2);v.querySelectorAll(':scope>.sk').forEach(n=>n.remove());
+  const k=document.createElement('div');k.className='sk';k.setAttribute('aria-hidden','true');
+  k.innerHTML="<div class='c'><i style='width:42%;height:16px'></i><i style='width:100%;height:12px'></i><i style='width:88%;height:12px'></i></div>".repeat(3);
+  v.classList.add('ld');v.appendChild(k);
+  skT=setTimeout(()=>{v.classList.remove('ld');k.classList.add('out');skT2=setTimeout(()=>k.remove(),280)},300)}
+ const _nav=nav;
+ nav=function(){const first=!ready;_nav.apply(this,arguments);hearts();pills(!first&&!FX_RM.matches);if(first){ready=true;return}skeleton()};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hrt');if(!b)return;
+  if(!G.fav)G.fav={};const id=b.dataset.fav,on=!G.fav[id];if(on)G.fav[id]=1;else delete G.fav[id];save();
+  b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Retirer des favoris':'Ajouter aux favoris');
+  b.classList.remove('pop');void b.offsetWidth;if(on)b.classList.add('pop');
+  const tb=document.querySelector('#topics>button[data-t="'+id+'"]');
+  if(tb){const f=tb.querySelector('.fv');if(on&&!f)tb.insertAdjacentHTML('beforeend',' <span class="fv">♥</span>');if(!on&&f)f.remove()}
+  pills(false);toast(on?'❤️ Ajouté aux favoris':'Retiré des favoris')});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>pills(false));
+ addEventListener('resize',()=>pills(false));
+})();
+
+/* BPH Révision — init (thème, décor, reprise, démarrage)
+   Script classique (pas de module) : les fichiers partagent la même portée et se chargent dans l’ordre de index.html. */
+(()=>{const R=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),W=document.getElementById('sw');let th=null;try{th=localStorage.getItem('bph-theme')}catch(e){}
+const eff=()=>th||(m.matches?'dark':'light');
+const ap=()=>{if(th)R.dataset.theme=th;else R.removeAttribute('data-theme');const dk=eff()==='dark',l=dk?'Passer en mode clair':'Passer en mode sombre';W.setAttribute('aria-checked',dk);W.setAttribute('aria-label',l);W.title=l};
+const set=v=>{th=v;try{localStorage.setItem('bph-theme',v)}catch(e){}ap();toast(v==='dark'?'Mode sombre activé':'Mode clair activé')};
+W.onclick=()=>set(eff()==='dark'?'light':'dark');m.addEventListener('change',ap);ap();updatePts()})();
+(()=>{const E=["🧬","🧠","❤️","🩸","🦠","🔬","🧪","🫧","🫁","🛡️","⚡","💉","🦴","💧"],f=document.getElementById("fl");for(let i=0;i<14;i++){const s=document.createElement("span");s.textContent=E[i%E.length];s.style.left=(Math.random()*96)+"%";s.style.fontSize=(18+Math.random()*26)+"px";const d=16+Math.random()*18;s.style.animationDuration=d+"s";s.style.animationDelay="-"+(Math.random()*d)+"s";f.appendChild(s)}})();
+if(G.last&&T.some(x=>x.id===G.last.id)){S.id=G.last.id;S.niv=cur().n;S.mat=sb(cur());if(TABS.some(k=>k[0]===G.last.tab))S.tab=G.last.tab}
+nav();
+
+/* Pied de page, version et détection d’une nouvelle version publiée */
+document.getElementById('yr').textContent=new Date().getFullYear();
+let V0=null;
+const getV=()=>fetch('/version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>String(j.version)).catch(()=>null);
+getV().then(v=>{V0=v;const e=document.getElementById('ver');if(e&&v)e.textContent='v'+v});
+function showUpd(){if($('#upd'))return;const b=document.createElement('div');b.id='upd';b.setAttribute('role','alert');b.innerHTML="<span>Une nouvelle version est disponible.</span><button class='on' id='updb'>Actualiser</button>";document.body.appendChild(b);$('#updb').onclick=()=>location.reload()}
+function chkUpd(){return getV().then(v=>{if(V0&&v&&v!==V0)showUpd()})}
+let lastChk=Date.now();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastChk>6e5){lastChk=Date.now();chkUpd()}});
+setInterval(()=>{if(!document.hidden){lastChk=Date.now();chkUpd()}},18e5);
+
+</script>
+</body>
+</html>
